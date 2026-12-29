@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>从化学到细胞再到实验（暂名 Chem2Cell）</title>
+<meta name="description" content="说明从候选分子到细胞模拟再到实验验证的流程，以及每一步产出的东西是实测数据、模型预测还是实验结果。本站不运行模型，不收集数据。">
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:rgba(16,24,38,.78);--line:rgba(80,220,255,.18);--cy:#3fe0ff;--mg:#b06bff;--ink:#e6f1ff;--dim:#8aa0b8;
+--data:#3fe0ff;--pred:#ffb547;--exp:#4ade9b;
+--sans:"Space Grotesk","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--sans);overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+a{color:var(--cy)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(63,224,255,.04),0 10px 40px rgba(0,0,0,.45)}
+.mono{font-family:var(--mono)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy),0 0 30px var(--cy)}
+.logo small{font:500 12px var(--mono);color:var(--dim);margin-left:4px}
+nav{display:flex;gap:4px}
+nav a{padding:6px 14px;border-radius:8px;font-size:14px;color:var(--dim);text-decoration:none;border:1px solid transparent}
+nav a:hover{color:var(--ink);background:rgba(63,224,255,.07);border-color:var(--line)}
+nav a:focus-visible,.go:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.hero{padding:34px 0 8px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:0 0 16px;font-weight:700;background:linear-gradient(90deg,#fff,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:#b9cbe0;max-width:38em;margin:0;font-size:clamp(16px,2vw,18px)}
+.lede b{color:var(--ink)}
+.notice{position:relative;overflow:hidden;margin:26px 0 0;padding:14px 18px 14px 22px;font-size:14.5px;color:#cfe0f3}
+.notice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+h2{margin:54px 0 6px;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.sub{margin:0 0 18px;color:var(--dim);font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 22px;padding:12px 16px;align-items:center}
+.legend span.d{color:var(--dim);font-size:13.5px;margin-left:8px}
+.legend div{display:flex;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 11px;border-radius:999px;font:500 12.5px var(--mono);white-space:nowrap}
+.t-data{color:var(--data);background:rgba(63,224,255,.09);border:1.5px solid var(--data);box-shadow:0 0 12px rgba(63,224,255,.25)}
+.t-pred{color:var(--pred);background:rgba(255,181,71,.10);border:1.5px dashed var(--pred)}
+.t-exp{color:var(--exp);background:rgba(74,222,155,.10);border:1.5px solid var(--exp);box-shadow:inset 0 0 0 1px rgba(74,222,155,.5)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:860px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+.step{position:relative;padding:20px 20px 18px;display:flex;flex-direction:column;transition:.25s}
+.step:hover{transform:translateY(-3px)}
+.step.s-data{border-top:3px solid var(--data);box-shadow:0 0 0 1px rgba(63,224,255,.04),0 10px 40px rgba(0,0,0,.45),0 -6px 24px -10px rgba(63,224,255,.4)}
+.step.s-pred{border-top:3px dashed var(--pred)}
+.step.s-exp{border-top:3px solid var(--exp)}
+@media (min-width:860px){.step:not(:last-child)::after{content:"";position:absolute;right:-26px;top:46px;width:26px;height:1px;background:linear-gradient(90deg,var(--line),var(--cy))}}
+.num{font:500 12.5px var(--mono);color:var(--dim);letter-spacing:.08em}
+.step h3{margin:4px 0 12px;font-size:19px}
+.step dl{margin:14px 0 16px;font-size:14.5px}
+.step dt{font:500 12px var(--mono);color:var(--dim);margin-top:10px}
+.step dd{margin:2px 0 0;color:#d4e3f5}
+.go{margin-top:auto;display:inline-block;align-self:flex-start;padding:7px 14px;border:1px solid var(--cy);border-radius:8px;text-decoration:none;font-size:14px;box-shadow:0 0 14px rgba(63,224,255,.2) inset}
+.go:hover{background:rgba(63,224,255,.12)}
+.soon{margin-top:auto;font:500 13px var(--mono);color:var(--dim)}
+.cols{display:grid;gap:16px}
+@media (min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.box{padding:18px 22px}
+.box h3{margin:0 0 8px;font-size:17px}
+ul.not{margin:0;padding-left:1.2em}
+ul.not li{margin:7px 0}
+.p{padding:14px 18px;font-size:14.5px;margin:0 0 12px}
+.p b{display:block;margin-bottom:2px;color:var(--cy)}
+footer{margin:58px 0 0;padding:22px 0 14px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<header>
+  <div class="logo"><i></i>Chem2Cell<small>暂名</small></div>
+  <nav>
+    <a href="#flow">流程</a>
+    <a href="#not">不做什么</a>
+    <a href="#rules">原则</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>从化学到细胞，再到实验</h1>
+  <p class="lede">想做药，大致要走三段路：先在化学数据里找候选分子，再看细胞层面可能发生什么，最后到实验台上验证。这个站讲清楚每一段靠什么、产出什么，尤其是：<b>产出的东西是实测，还是模型算的。</b></p>
+  <div class="notice panel">本站只是流程和工具能力边界的说明。它不替你运行任何模型，不给出药效或安全性判断，不推荐药物，也不收集你的任何数据。</div>
+</section>
+
+<section id="flow">
+  <h2>三段流程</h2>
+  <p class="sub">全站用同样的三种标记区分内容的性质，后面的页面沿用。</p>
+  <div class="legend panel" aria-label="标记说明">
+    <div><span class="tag t-data">实测数据</span><span class="d">数据库里已发表或已登记的测量值</span></div>
+    <div><span class="tag t-pred">模型预测</span><span class="d">模型算出来的，不是测量</span></div>
+    <div><span class="tag t-exp">实验结果</span><span class="d">在实验台上真做出来的</span></div>
+  </div>
+
+  <div class="flow">
+    <article class="step panel s-data">
+      <div class="num">STEP 01</div>
+      <h3>化学：找候选分子</h3>
+      <span class="tag t-data">实测数据</span>
+      <dl>
+        <dt>靠什么</dt><dd>疾病与靶点的公开数据库（Open Targets），靶点上已有测量记录的活性分子（ChEMBL），再按结构和性质条件筛选。</dd>
+        <dt>产出什么</dt><dd>一份带来源的已知分子清单，每个数值都能追到记录。</dd>
+        <dt>要留意</dt><dd>已知有活性不等于对你的目的有用；结构相似也不等于功能相似。</dd>
+      </dl>
+      <a class="go" href="https://jinggenius.github.io/moleculelab-ai/design.html" rel="noopener">去 MoleculeLab AI 的分子筛选页</a>
+    </article>
+
+    <article class="step panel s-pred">
+      <div class="num">STEP 02</div>
+      <h3>细胞：看可能的反应</h3>
+      <span class="tag t-pred">模型预测</span>
+      <dl>
+        <dt>靠什么</dt><dd>虚拟细胞模型，例如 Google DeepMind 的 CellGemma（Apache-2.0）。给它细胞背景和一种干预，它输出哪些基因可能上调、下调。</dd>
+        <dt>产出什么</dt><dd>一份基因变化的排名列表。是模型输出，不是测量，也不是药效。</dd>
+        <dt>要留意</dt><dd>它只在训练数据覆盖的细胞背景里有依据，准确度因情形而差别很大。</dd>
+      </dl>
+      <span class="soon">// 详细说明制作中（页面 B）</span>
+    </article>
+
+    <article class="step panel s-exp">
+      <div class="num">STEP 03</div>
+      <h3>实验：验证</h3>
+      <span class="tag t-exp">实验结果</span>
+      <dl>
+        <dt>靠什么</dt><dd>真实的细胞实验，之后才可能是动物实验。由实验人员设计并按规定审批。</dd>
+        <dt>产出什么</dt><dd>真正的测量结果。只有这一段的产出能回答“有没有用”。</dd>
+        <dt>要留意</dt><dd>预测之后，先用公开的实测数据交叉核对：便宜的排除步骤在前，贵的实验在后。</dd>
+      </dl>
+      <span class="soon">// 验证清单制作中（页面 C）</span>
+    </article>
+  </div>
+</section>
+
+<section id="not">
+  <h2>本站不做什么</h2>
+  <p class="sub">写在前面，免得被误会。</p>
+  <div class="box panel">
+    <ul class="not">
+      <li>不代替实验设计。具体怎么做实验，由实验人员和相应的伦理、安全审批决定。</li>
+      <li>不判断药效或安全性，不写“预测药效”“推荐药物”这类说法。</li>
+      <li>不替你运行模型。想自己试，只提供官方链接。</li>
+      <li>不收集用户数据：没有表单，没有账号，不上传你的分子。</li>
+      <li>不用于诊断、治疗或任何医疗决定。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>写作原则</h2>
+  <p class="sub">和 MoleculeLab AI 一样的规矩。</p>
+  <div class="cols">
+    <div class="p panel"><b>每个数据带来源</b>数值旁边写出处；写不出处的不放。</div>
+    <div class="p panel"><b>预测明确标注是预测</b>用“模型预测”标记，并写明模型名称、训练数据范围和已知局限。</div>
+    <div class="p panel"><b>只用公开、许可允许的材料</b>每个来源的许可都先核对再引用。</div>
+    <div class="p panel"><b>核对不了就明说</b>没有公开实测数据可对照的预测，页面会写“无法核对”。</div>
+  </div>
+</section>
+
+<footer>
+  <p>这是一个正在制作的草稿，名称未定。本站与 <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a> 是同一作者的两个独立项目，不共享用户数据。</p>
+  <p>联系：<a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  <p>保留所有权利（All rights reserved）。仓库公开，仅供查看。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,pts;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+ pts=Array.from({length:Math.min(70,Math.floor(W*H/22000))},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}})}
+size();addEventListener('resize',size);
+function draw(){
+ x.clearRect(0,0,W,H);
+ pts.forEach(function(p){if(!still){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+ for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+  if(d<140){x.strokeStyle='rgba(63,224,255,'+(.12*(1-d/140))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ pts.forEach(function(p){x.fillStyle='rgba(120,200,255,.35)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()});
+ if(!still)requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
