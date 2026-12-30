@@ -4,6 +4,8 @@ An explanatory static website that walks through the path from a candidate molec
 
 - Plain web pages. No backend, no accounts, no user data collected. The site does not run any model for you.
 - Work in progress. The site is written in English only for now.
+- The only thing that sends data is the optional feedback form, and only when a visitor presses Send. It passes the typed message through the form service Web3Forms to the contact mailbox below.
+- Nothing on the site is medical advice, an experimental protocol, or a recommendation of any drug. Model outputs are always labelled as predictions.
 - Planning notes are kept outside this repository.
 
 Contact: moleculelab.contact@gmail.com

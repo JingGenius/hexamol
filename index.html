@@ -72,7 +72,7 @@
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
-    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab/" rel="noopener">MoleculeLab</a>. The two do not share user data.</p>
     <p>All rights reserved. This work in progress is public for viewing only.</p>
   </div>
 </footer>
@@ -80,7 +80,7 @@
 
 <script>
 (function(){
-var ML="https://jinggenius.github.io/moleculelab-ai/design.html";
+var ML="https://jinggenius.github.io/moleculelab/design.html";
 var LABEL={rec:['Recorded data','t-rec'],calc:['Calculated value','t-calc'],pred:['Model prediction','t-pred'],exp:['Experimental result','t-exp']};
 var SCOPE={ml:['Tools on MoleculeLab','ml'],hx:['Guides on HexaMol','hx'],ov:['Overview only','ov']};
 var STEPS=[
@@ -88,7 +88,7 @@ var STEPS=[
  why:'A target is the protein or gene a medicine is meant to act on. Choosing it is the first big bet of the whole project.',
  input:'A disease or condition.',
  output:'Candidate targets, each with the evidence that links it to the disease.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab AI, Molecular Screening, step 1</a>, which uses Open Targets.',
+ where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 1</a>, which uses Open Targets.',
  watch:'A link between a target and a disease is evidence of association. It does not show that acting on that target will help patients.',
  exIn:'Alzheimer\u2019s disease.',
  exOut:'In the MoleculeLab example the chosen target is acetylcholinesterase (AChE; ChEMBL target CHEMBL220, human).'},
@@ -96,7 +96,7 @@ var STEPS=[
  why:'Before designing anything new, see which molecules have already been measured against your target.',
  input:'A target.',
  output:'Molecules with recorded activity measurements against that target, with the type of measurement and the source record.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab AI, Molecular Screening, step 2</a>, which uses ChEMBL.',
+ where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 2</a>, which uses ChEMBL.',
  watch:'Records come from different labs and assay set-ups, so values are not always directly comparable. Having activity on a target is not the same as being useful.',
  exIn:'AChE (CHEMBL220).',
  exOut:'A list of molecules with exact IC50 or Ki values recorded in ChEMBL.'},
@@ -104,7 +104,7 @@ var STEPS=[
  why:'Narrow a long list to a few molecules that fit the limits you care about, and compare them with a reference molecule.',
  input:'Structures (for example SMILES strings) and the property limits you choose.',
  output:'A shortlist, each molecule with calculated properties and a similarity score to your reference.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab AI, Molecular Screening, step 3</a>, which uses RDKit in your browser.',
+ where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 3</a>, which uses RDKit in your browser.',
  watch:'Calculated properties and structural similarity do not show efficacy or safety. Similar structure does not mean similar function.',
  exIn:'The known actives from step 2, plus limits you set, for example a molecular-weight range.',
  exOut:'A shortlist with calculated properties. These come from structure and rules, not from measurements.'},
