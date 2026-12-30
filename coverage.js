@@ -31,7 +31,7 @@ var CAUT='<h4>What this does not tell you</h4><ul>'
  +'<li>The model card gives no numeric concentration range and does not mention exposure time. The prompt has no field for exposure time, so a prediction cannot be tied to a time point.</li>'
  +'<li>Your own molecule or gene may not resemble anything the model learned from. The prompt must also follow the format used in training, with the matching decoder.</li></ul>';
 
-var D='2026-12-29',RES='Research notes of 2026-12-29; licence not re-checked at the original page';
+var D='2026-12-29',NV='Not verified: taken from research notes of 2026-12-29; the original page could not be read or gave no such detail';
 var MODELS=[
  ['State (Arc Institute)','https://github.com/ArcInstitute/state','Predicting how cells respond to perturbations.','Code CC BY-NC-SA 4.0. Model weights and outputs: Arc State Model Non-Commercial License, plus an acceptable-use policy. Both non-commercial.',D+' (repository page)'],
  ['C2S-Scale (Yale, Google)','https://github.com/vandijklab/cell2sentence','Language models that read single-cell data written as text; Gemma-2-27B is the largest.','Code Apache-2.0. The repository page gives no weights licence and points to each Hugging Face card; the research notes say CC BY 4.0 for the 27B model.','Code '+D+'; weights not re-checked'],
@@ -40,19 +40,19 @@ var MODELS=[
  ['UCE (Stanford)','https://github.com/snap-stanford/UCE','General single-cell embedding model for many species. Not built for perturbation prediction.','MIT.',D+' (repository page)'],
  ['CPA (Theis lab)','https://github.com/theislab/cpa','Predicting combined effects of perturbations, such as drugs and doses.','BSD-3-Clause.',D+' (repository page)'],
  ['scFoundation (BioMap)','https://github.com/biomap-research/scFoundation','Large single-cell foundation model.','Code Apache-2.0. Any use of the weights is subject to a separate Model License whose terms we have not read.','Code '+D+'; weights terms not read'],
- ['Geneformer','https://github.com/ctheodoris/Geneformer','General single-cell foundation model.','Apache-2.0 according to the research notes.',RES],
- ['CellularAI (Illumina)','','Predicting responses to genetic perturbations in unseen cell types.','Code Apache-2.0. The training summary data are access-controlled with their own terms.',RES],
- ['TxPert (Recursion)','','Predicting transcriptional effects of perturbations.','Non-commercial according to the research notes.',RES]
+ ['Geneformer','https://github.com/ctheodoris/Geneformer','General single-cell foundation model.','Apache-2.0 (Hugging Face model card). The GitHub page could not be read.','Model card, copy of 2026-12-19'],
+ ['CellularAI (Illumina)','https://github.com/Illumina/CellularAI','Predicting responses to genetic perturbations in unseen cell types.','Code Apache-2.0. The training summary data are access-controlled with their own terms. The page does not mention model weights.','Repository page, copy of 2026-11-25'],
+ ['TxPert (Recursion)','https://github.com/valence-labs/TxPert','Predicting transcriptional effects of perturbations.','Recursion Non-Commercial End User License Agreement. The page says only a subset of the models in the paper is provided.','Repository page, copy of 2026-11-09']
 ];
 var DATA=[
- ['Tahoe-100M','https://huggingface.co/datasets/tahoebio/Tahoe-100M','Single-cell responses of about 50 cancer cell lines to 379 drugs at several doses.','CC0 (public domain).',D+' (sources page); counts from the research notes',['small']],
- ['scPerturb','https://projects.sanderlab.org/scperturb/','A harmonised collection of 44 single-cell perturbation datasets (gene and drug).','CC BY 4.0, attribution required.',RES,['crispr','small']],
- ['Virtual Cell Challenge 2026 data','https://virtualcellchallenge.org/','Gene knockdowns (CRISPRi, about 300 genes) in 6 cell lines: Cal-33, HeLa, Jurkat, AC16, MOLM13, U-87MG.','Not checked.',RES,['crispr']],
- ['CLUE / L1000 (Broad)','https://clue.io','Gene-expression signatures of many drugs and gene perturbations in cell lines.','Free for academic use with a key; commercial use needs contact.',RES,['small','crispr']],
- ['DepMap / PRISM','https://depmap.org/portal/','Cancer cell-line dependencies and drug-sensitivity screens.','Each file has its own licence.',RES,['small','crispr']],
- ['CZ CELLxGENE','https://cellxgene.cziscience.com/','Curated human and mouse single-cell atlases, mostly unperturbed cells.','Per dataset.',RES,['immune','other']],
- ['GEO (NCBI)','https://www.ncbi.nlm.nih.gov/geo/','Archive of expression studies of every kind, including immune and drug treatments. Search by hand.','Per study.',RES,['small','crispr','immune','other']],
- ['ArrayExpress (EMBL-EBI)','https://www.ebi.ac.uk/biostudies/arrayexpress','Archive of expression studies, like GEO.','Per study.',RES,['small','crispr','immune','other']]
+ ['Tahoe-100M','https://huggingface.co/datasets/tahoebio/Tahoe-100M','Single-cell responses of about 50 cancer cell lines to small-molecule drugs at several doses, over 100 million profiles. The dataset card gives the drug count inconsistently (1,100 in the text, 379 in a table), so no single figure is quoted here.','CC0 (public domain).','Dataset card, copy of 2026-12-15',['small']],
+ ['scPerturb','https://projects.sanderlab.org/scperturb/','A harmonised collection of 44 single-cell perturbation datasets (gene and drug).','The project page states no licence. Check each dataset before reuse.','Count: Nature Methods 2024 abstract. Licence: not stated on the project page.',['crispr','small']],
+ ['Virtual Cell Challenge 2026 data','https://virtualcellchallenge.org/','Gene knockdowns (CRISPRi, about 300 genes) in 6 cell lines: Cal-33, HeLa, Jurkat, AC16, MOLM13, U-87MG.','Not verified.',NV,['crispr']],
+ ['CLUE / L1000 (Broad)','https://clue.io','Gene-expression signatures of many drugs and gene perturbations in cell lines.','Not verified.',NV,['small','crispr']],
+ ['DepMap / PRISM','https://depmap.org/portal/','Cancer cell-line dependencies and drug-sensitivity screens.','The portal front page states no licence and links to a Terms & Conditions page that was not read.','Portal front page, copy of 2026-12-30',['small','crispr']],
+ ['CZ CELLxGENE','https://cellxgene.cziscience.com/','Curated human and mouse single-cell atlases, mostly unperturbed cells.','Per dataset.',NV,['immune','other']],
+ ['GEO (NCBI)','https://www.ncbi.nlm.nih.gov/geo/','Archive of expression studies of every kind, including immune and drug treatments. Search by hand.','Per study.',NV,['small','crispr','immune','other']],
+ ['ArrayExpress (EMBL-EBI)','https://www.ebi.ac.uk/biostudies/arrayexpress','Archive of expression studies, like GEO.','Per study.',NV,['small','crispr','immune','other']]
 ];
 function fillTbl(id,rows,n){var tb=document.querySelector('#'+id+' tbody');if(!tb)return;rows.forEach(function(x){var tr=document.createElement('tr');
  var nm=x[1]?'<a href="'+x[1]+'" rel="noopener">'+esc(x[0])+'</a>':esc(x[0]);
