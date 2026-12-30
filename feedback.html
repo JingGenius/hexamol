@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feedback · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="Report a mistake or send a suggestion about HexaMol.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol, From Molecule to Medicine">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="56" height="56">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Sections">
+      <a href="./#map">The map</a>
+      <a href="./#labels">Four kinds of evidence</a>
+      <a href="./#tools">Tools</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">Feedback</h1>
+  <p class="lede">Found a mistake, an out-of-date licence, or something confusing? Tell us. Reports of errors in sources are the most useful kind.</p>
+  <div class="notice panel"><b>This is the only place on the site that sends anything.</b> When you press Send, the text you typed goes through the form service Web3Forms to our contact mailbox. Nothing else is sent, and the rest of the site collects nothing. Please do not include health information or anything private. The email box is optional; give it only if you want a reply.</div>
+</section>
+<section aria-labelledby="f-h">
+  <h2 id="f-h">Send a message</h2>
+  <form class="tool panel" id="fb" novalidate>
+    <div id="fb-off" class="notice panel" style="display:none">The feedback form is not switched on yet. In the meantime, write to <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a> with the subject "HexaMol feedback".</div>
+    <div class="formgrid">
+      <div class="field"><label for="fb-k">What is it about?</label><select id="fb-k"><option>A mistake or out-of-date source</option><option>Something confusing</option><option>A suggestion</option><option>Something else</option></select></div>
+      <div class="field"><label for="fb-e">Your email (optional)</label><input id="fb-e" type="email" autocomplete="off"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label for="fb-m">Your message</label><textarea id="fb-m" rows="6" maxlength="3000" style="width:100%"></textarea></div>
+    <input type="text" id="fb-b" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+    <p style="margin:14px 0 0"><button class="themebtn" id="fb-s" type="button">Send</button> <span id="fb-r" aria-live="polite" class="sub"></span></p>
+  </form>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="feedback.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

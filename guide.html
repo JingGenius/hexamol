@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtual cell models: what they can and cannot do · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="A careful guide to CellGemma: inputs, training data, the developers' own results and its limits.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol, From Molecule to Medicine">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="56" height="56">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Sections">
+      <a href="./#map">The map</a>
+      <a href="./#labels">Four kinds of evidence</a>
+      <a href="./#tools">Tools</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">Virtual cell models: what they can and cannot do</h1>
+  <p class="lede">A guide to one model, CellGemma, written for someone deciding whether a prediction is worth following up. It says what the model is, what it was built on, how it did in its own tests, and where it stops.</p>
+  <div class="notice panel"><span class="tag t-pred">Model prediction</span> Everything a model like this produces is a prediction. HexaMol does not run it, and nothing here is medical advice. Facts about the model come from its official model card (checked 2026-12-30) and its technical report (read 2026-12-29).</div>
+</section>
+<section aria-labelledby="g-h">
+  <h2 id="g-h">The short guide</h2>
+  <article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What it is</h3><p>CellGemma is a language model released by Google DeepMind. It was trained to guess how the gene activity of a cell shifts after a treatment, such as a drug, a gene knockdown or a cytokine. The developers describe it as a research tool. It is one of several; the <a href="coverage.html">Coverage checker</a> lists others with their licences.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What goes in and what comes out</h3><p>The model takes a text prompt. It holds a description of the treatment (for example a drug name, a molecule’s structure, a concentration, or a gene knockdown), the 1,000 most active genes of the starting cell, and a ranked gene list showing an average response.</p><p>It returns a ranked list of genes that should go up or down compared with that average response. A separate piece called a decoder, made for each dataset, turns the list into numbers. The decoder does not carry over to data made with a different assay or normalisation unless it is retrained. It is not a chatbot and should not be asked free-form questions.</p><p class="srcs">Source: <a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">model card</a>, checked 2026-12-30.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What it was built on</h3><p>It was first trained on unperturbed single-cell data from large human tissue atlases. It was then fine-tuned on ten public perturbation datasets: Tahoe-100M, SciPlex 3, EmeraldBay, LINCS L1000, Norman CRISPRa, Nadig and Replogle Perturb-seq, the Virtual Cell Challenge data, Parse 10M PBMC, Dong PBMC and TISCH2. Most of the named cell contexts are cancer cell lines or immune cells. The model card names no neurons. The <a href="coverage.html">Coverage checker</a> shows what is named for each cell context.</p><p class="srcs">Source: <a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">model card</a>, checked 2026-12-30.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">How well it did, in the developers’ own tests</h3><p>The model card reports a correlation score (Pearson Δ) on ten benchmarks and 32 held-out splits, against a simple baseline that predicts an average shift. CellGemma beat the baseline in nearly all of them. Examples from the card: 0.56 against 0.26 for unseen drugs in Tahoe-100M, and 0.74 against 0.53 in Norman when both genes had been seen. A few splits were close, such as 0.53 against 0.50 for an unseen cell type in the Dong data.</p><p>Read these as recorded results about the model’s own benchmarks. They do not say how it would do on your cell line or molecule. See <a href="scores.html">How to read these scores</a>.</p><p class="srcs">Source: <a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">model card</a>, checked 2026-12-30.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What it can reasonably help with</h3><ul><li>Forming a hypothesis about which genes might shift, before anyone goes to the bench.</li><li>Choosing which conditions or genes to look at first in a real experiment.</li><li>Comparing a few candidates for the same cell context, as a rough first pass.</li><li>The developers’ stated uses: compound screening in silico, target prioritisation, exploring mechanisms, and a starting point for fine-tuning.</li></ul></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What it cannot do</h3><ul><li>It cannot say whether a molecule works or is safe. The model card says it must not be used for clinical diagnosis, patient care or medical decisions, and that its predictions need laboratory validation.</li><li>It does not cover everything. The card gives no concentration range and no exposure time, and a cell context that is not named is a case the documents do not speak to.</li><li>It does not carry over to data from a different assay or normalisation without retraining.</li><li>It does not make a molecule look like a drug. It predicts gene activity only.</li></ul><p class="srcs">Source: <a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">model card</a> and the <a href="https://doi.org/10.64898/2026.12.02.770332" rel="noopener">technical report</a>.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">A real test in the laboratory</h3><p>The technical report describes one wet-lab check. The model was used to pick compounds against a target called GPNMB, and five were tested. One gave a robust effect, two worked in only a single cell line, and two had no effect. This is one example from the developers, in a preprint that has not been peer reviewed. It shows that predictions can lead to real hits and to misses in the same experiment.</p><p class="srcs">Source: <a href="https://doi.org/10.64898/2026.12.02.770332" rel="noopener">technical report</a>, read 2026-12-29.</p></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">Outside views</h3><p>The report is a preprint, funded in part by Alphabet, with several authors who work there. Third-party criticism of CellGemma exists but is not peer reviewed, so we do not rely on it. More broadly, independent peer-reviewed benchmarks of perturbation-prediction models have reported that deep-learning models do not reliably beat simple baselines, while one 2026 paper disputes this with different metrics. The question is still open, and that is a reason to check a prediction against measured data.</p></article>
+  <p class="sub">Next: <a href="coverage.html">check whether your case is named</a> &middot; <a href="checklist.html">the checks to run before an experiment</a></p>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

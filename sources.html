@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sources &amp; licences · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="Where HexaMol's information comes from, under what licence, and when it was checked.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol, From Molecule to Medicine">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="56" height="56">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Sections">
+      <a href="./#map">The map</a>
+      <a href="./#labels">Four kinds of evidence</a>
+      <a href="./#tools">Tools</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Sources &amp; licences</h1>
+  <p class="lede">Every claim on this site should trace back to a source, and every source should be one we are allowed to use. This page is the list, with the licence and the date we checked it.</p>
+  <div class="notice panel">Licences are summarised from the projects' own pages on the dates shown. This is an engineering checklist, not legal advice. Before reusing anything, read the original licence.</div>
+</section>
+
+<section>
+  <h2>What this site relies on</h2>
+  <div class="panel scroll"><table class="src">
+    <thead><tr><th>Source</th><th>Used for</th><th>Licence</th><th>Checked</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">CellGemma model card</a> (<span class="mono">google/cellgemma-e4b</span>, Google DeepMind)</td><td>Describing the model: inputs, outputs, named cell contexts, stated limitations. The table behind the <a href="coverage.html">Coverage checker</a> comes from here. The model is linked, not hosted or run here.</td><td>Apache-2.0. The licence field of the official model card says so, and the technical report says the weights, code, tokenizer and decoders are released under Apache 2.0. Some third-party pages say "research use only"; the official page is the one that counts. Many unofficial copies of this model exist; use only the official one.</td><td class="mono">Licence 2026-12-24<br>Contents 2026-12-29</td></tr>
+      <tr><td><a href="https://doi.org/10.64898/2026.12.02.770332" rel="noopener">CellGemma technical report</a> (bioRxiv preprint, Wang et al.)</td><td>Evaluation results, the laboratory validation example, the authors' own list of limitations, and the dataset list the Coverage checker uses (read to the last page of the appendix). Summarised in our own words; no text is copied.</td><td>Not checked separately. This is a preprint and has not been peer reviewed. The study was funded in part by Alphabet, and several authors are Alphabet employees.</td><td class="mono">2026-12-29</td></tr>
+      <tr><td><a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M" rel="noopener">Tahoe-100M</a></td><td>Named as one of the datasets the model was fine-tuned on. Nothing is copied.</td><td>CC0 1.0 (public domain), as stated on the dataset page.</td><td class="mono">2026-12</td></tr>
+      <tr><td>ChEMBL</td><td>Recorded activity data, shown through MoleculeLab AI, which queries it live and stores nothing.</td><td>CC BY-SA 3.0. Attribution required; adaptations must be shared under the same licence. Cite Zdrazil et al., 2024.</td><td class="mono">2026-12-14</td></tr>
+      <tr><td>Open Targets Platform</td><td>Disease&ndash;target evidence, shown through MoleculeLab AI.</td><td>CC0 1.0 for the platform's own data. The sources it integrates each have their own licences; those are not individually checked.</td><td class="mono">2026-12-14</td></tr>
+      <tr><td>Gray&ndash;Scott reaction&ndash;diffusion model (Gray &amp; Scott, <i>Chem. Eng. Sci.</i> 1983, 38, 29; patterns classified by Pearson, <i>Science</i> 1993, 261, 189)</td><td>The mathematics behind the logo and the still background picture. We computed the patterns ourselves from the equations. They are a mathematical model, not a picture of any real reaction or molecule.</td><td>A published equation; nothing is copied from the papers. The pictures we made are our own material (see below).</td><td class="mono">2026-12-29</td></tr>
+      <tr><td><a href="https://web3forms.com" rel="noopener">Web3Forms</a></td><td>Delivers messages from the <a href="feedback.html">feedback form</a> to our contact mailbox. Used only when a visitor presses Send; the form is switched off until a key is set.</td><td>A hosted service under its own terms, which we have not reviewed in detail. It is not a data source.</td><td class="mono">Not yet checked</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Other tools we may mention</h2>
+  <p class="sub">Listed so that nobody assumes a free tool is free for every purpose. HexaMol does not include or run any of them. The models and datasets listed on the <a href="coverage.html">Coverage checker</a> page, with their licences and check dates, are part of this list too. Where a licence there says "not re-checked", it comes from our research notes of 2026-12-29 and has not yet been read at the original page.</p>
+  <div class="panel scroll"><table class="src">
+    <thead><tr><th>Tool</th><th>What it does</th><th>Licence as shown on its repository page</th></tr></thead>
+    <tbody>
+      <tr><td>GEARS</td><td>Predicts transcriptional responses to single and multiple gene perturbations.</td><td>MIT. The page names no non-commercial restriction; the LICENSE file itself was not opened.</td></tr>
+      <tr><td>scvi-tools</td><td>Probabilistic modelling of single-cell data.</td><td>BSD-3-Clause.</td></tr>
+      <tr><td>scGen</td><td>Predicts single-cell perturbation responses.</td><td>GPL-3.0. A copyleft licence: software that builds on it may have to be released under the same terms.</td></tr>
+      <tr><td>CellularAI (Illumina)</td><td>Predicts responses to genetic perturbations in unseen cell types.</td><td>Code under Apache-2.0. The training summary data it depends on are access-controlled and have their own terms; the code licence does not cover them.</td></tr>
+      <tr><td>State (Arc Institute)</td><td>Predicts cell responses to perturbations.</td><td>Non-commercial use only.</td></tr>
+      <tr><td>pertpy</td><td>Analysis framework for single-cell perturbation experiments.</td><td>Not resolved. The repository page shows both MIT and Apache 2.0. Not to be relied on until the LICENSE file is read.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What runs in your browser</h2>
+  <p class="sub">Checked on 2026-12-29. Apart from the feedback form below, nothing on this site is sent anywhere.</p>
+  <div class="panel" style="padding:16px 20px"><ul style="margin:0;padding-left:20px">
+    <li>No third-party scripts, fonts, trackers or cookies are loaded. Every file comes from this site itself.</li>
+    <li>The one exception is the <a href="feedback.html">feedback form</a>. Only when you press Send, what you typed is sent to Web3Forms, which passes it to our mailbox. Nothing is sent before that.</li>
+    <li>Your light or dark choice is remembered in your own browser (local storage) and is never sent to us.</li>
+    <li>The moving contour lines in the background are drawn by a short script we wrote, using your graphics chip. If your browser cannot do that, or you have asked your system for reduced motion, a still picture is shown instead.</li>
+    <li>The Coverage checker works entirely in the page. What you select stays in your browser.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>Our own material</h2>
+  <p class="sub">The pages, text, code, logo and background pictures of HexaMol are all rights reserved. The repository is public for viewing only. Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a>.</p>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

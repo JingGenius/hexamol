@@ -1,11 +1,11 @@
-# 从化学到细胞，再到实验（暂名 Chem2Cell）
+# HexaMol · From Molecule to Medicine
 
-一个说明性的静态网站：讲清楚从候选分子，到细胞层面的模型模拟，再到实验验证的流程，并区分每一步产出的是实测数据、模型预测还是实验结果。
+An explanatory static website that walks through the path from a candidate molecule, to cell-level model predictions, to experimental validation, and labels what kind of thing each step produces: measured data, calculated value, model prediction, or experimental result.
 
-- 纯网页，没有后端，不运行模型，不收集用户数据。
-- 页面 A（流程总览）已写；页面 B（虚拟细胞模型的能力与局限）、页面 C（验证清单）制作中。
-- 计划文档在作者的 Claude 项目里，不在仓库中。
+- Plain web pages. No backend, no accounts, no user data collected. The site does not run any model for you.
+- Work in progress. The site is written in English only for now.
+- Planning notes are kept outside this repository.
 
-联系：moleculelab.contact@gmail.com
+Contact: moleculelab.contact@gmail.com
 
-保留所有权利（All rights reserved）。仓库公开，仅供查看；未经许可不得复制或再发布。
+All rights reserved. The repository is public for viewing only; do not copy or republish without permission.

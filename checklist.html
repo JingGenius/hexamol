@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validation checklist · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="The checks between a prediction and a bench experiment, cheapest first. Ticks stay in your browser.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol, From Molecule to Medicine">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="56" height="56">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Sections">
+      <a href="./#map">The map</a>
+      <a href="./#labels">Four kinds of evidence</a>
+      <a href="./#tools">Tools</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">Validation checklist</h1>
+  <p class="lede">The checks that sensibly come between a prediction and a bench experiment, cheapest first. Most can be done in an afternoon with free public resources.</p>
+  <div class="notice panel">This is a thinking aid, not an experimental protocol, and nothing here is medical advice. Your ticks are saved only in this browser, in local storage, and are never sent anywhere. Clearing your browser data clears them.</div>
+</section>
+<section aria-labelledby="c-h">
+  <h2 id="c-h">The checks</h2>
+  <p class="sub"><span id="cnt">0</span> of 11 ticked. <button class="themebtn" id="reset" type="button">Clear all ticks</button></p>
+  <article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">Is it plausible at all?</h3><ul style="margin:0;padding:0"><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="1" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Is the gene or protein expressed in the cell type or tissue you care about? <span class="sub"><a href="https://gtexportal.org/" rel="noopener">GTEx</a> &middot; <a href="https://www.proteinatlas.org/" rel="noopener">Human Protein Atlas</a></span></span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="2" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Is your case named in the model’s documentation? <span class="sub"><a href="coverage.html">Coverage checker</a></span></span></label></li></ul></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">Has someone already measured it?</h3><ul style="margin:0;padding:0"><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="3" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Is there a recorded potency or binding value for the molecule or its close relatives? <span class="sub"><a href="https://www.ebi.ac.uk/chembl/" rel="noopener">ChEMBL</a> &middot; <a href="https://www.bindingdb.org/" rel="noopener">BindingDB</a> &middot; <a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">PubChem</a></span></span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="4" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Is there public expression data for this drug or gene change in a similar cell? <span class="sub"><a href="https://www.ncbi.nlm.nih.gov/geo/" rel="noopener">GEO</a> &middot; <a href="https://clue.io" rel="noopener">CLUE / L1000</a> &middot; <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M" rel="noopener">Tahoe-100M</a></span></span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="5" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Has it been written up, including studies that found nothing? <span class="sub"><a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener">PubMed</a></span></span></label></li></ul></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">What does the official record say?</h3><ul style="margin:0;padding:0"><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="6" style="margin-top:5px;width:18px;height:18px;flex:none"><span>If it is an approved drug: what do its label and its adverse-event reports say? <span class="sub"><a href="https://www.accessdata.fda.gov/scripts/cder/daf/" rel="noopener">Drugs@FDA</a> &middot; <a href="https://open.fda.gov/" rel="noopener">openFDA</a></span></span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="7" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Is it or a relative in a registered clinical trial? <span class="sub"><a href="https://clinicaltrials.gov/" rel="noopener">ClinicalTrials.gov</a></span></span></label></li></ul></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">Does the prediction stand up to a plain comparison?</h3><ul style="margin:0;padding:0"><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="8" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Would a simple baseline, such as the average response, say much the same? <span class="sub"><a href="scores.html">How to read these scores</a></span></span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="9" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Do the measured results you found agree with the predicted genes, disagree, or cannot be compared? If nothing public exists, write “cannot be cross-checked”, not “probably right”.</span></label></li></ul></article><article class="panel" style="padding:20px 24px;margin:0 0 16px"><h3 style="margin:0 0 6px">Before anything goes to a bench</h3><ul style="margin:0;padding:0"><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="10" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Talk to someone trained in the assay. They design and run the experiment; this site does not tell you how.</span></label></li><li style="list-style:none;margin:0 0 12px"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="11" style="margin-top:5px;width:18px;height:18px;flex:none"><span>Ask them about controls, repeats, and a second, independent cell line, and what result would make you drop the idea.</span></label></li></ul></article>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script>(function(){var K='hexamol-checklist',b=document.querySelectorAll('input[data-i]'),c=document.getElementById('cnt'),s={};
+try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){s={}}
+function upd(){var k=0;b.forEach(function(x){if(x.checked)k++});c.textContent=k}
+b.forEach(function(x){x.checked=!!s[x.dataset.i];x.addEventListener('change',function(){if(x.checked)s[x.dataset.i]=1;else delete s[x.dataset.i];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}upd()})});
+document.getElementById('reset').addEventListener('click',function(){s={};b.forEach(function(x){x.checked=false});try{localStorage.removeItem(K)}catch(e){}upd()});upd()})();</script>
+<script src="site.js"></script>
+</body>
+</html>

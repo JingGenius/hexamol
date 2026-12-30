@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coverage checker · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="Check whether the documentation of a virtual cell model names your cell context and kind of intervention. No model is run and nothing leaves your browser.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol, From Molecule to Medicine">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="56" height="56">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Sections">
+      <a href="./#map">The map</a>
+      <a href="./#labels">Four kinds of evidence</a>
+      <a href="./#tools">Tools</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">Coverage checker</h1>
+  <p class="lede">Before you spend time on a virtual cell model, or on a hunt for data, check one thing: is what you want to do written down anywhere official? This page looks that up, and says plainly when it cannot.</p>
+  <div class="notice panel">It looks things up in the official documentation of CellGemma (<span class="mono">google/cellgemma-e4b</span>), and lists other public models and datasets with their licences. It does not run any model, and it does not say whether a prediction would be right. <b>Not on record does not mean not supported, and on record does not mean a reliable prediction.</b> Nothing you select leaves your browser.</div>
+</section>
+
+<section aria-labelledby="chk-h">
+  <h2 id="chk-h">Check a context</h2>
+  <div class="tool panel">
+    <div class="formgrid">
+      <div class="field"><label for="f-goal">What do you want to learn?</label><select id="f-goal"><option value="genes">Which genes may shift in this cell context</option><option value="data">Whether public experimental data already exists</option><option value="patient">Whether it works, or is safe, in patients</option></select></div>
+      <div class="field"><label for="f-ctx">Cell line or cell type</label><select id="f-ctx"><option value="" selected disabled>Choose one</option></select></div>
+      <div class="field"><label for="f-int">Kind of intervention</label><select id="f-int"><option value="" selected disabled>Choose one</option></select></div>
+    </div>
+    <div id="out" aria-live="polite"><p class="sub" style="margin:18px 0 0">Choose a cell context and an intervention to see the answer.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="mod-h">
+  <h2 id="mod-h">Other public models</h2>
+  <p class="sub">Listed so that nobody assumes a free model is free for every purpose. HexaMol does not run or host any of them. "Built for" is the developers' own description, shortened. Licences are as shown on each project's repository page; the weights and the data they need can carry different terms.</p>
+  <div class="panel scroll"><table class="src" id="mod-tbl"><thead><tr><th>Model</th><th>Built for</th><th>Licence</th><th>Checked</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section aria-labelledby="dat-h">
+  <h2 id="dat-h">Public experimental data</h2>
+  <p class="sub">Measured data, so they carry the <span class="tag t-exp">Experimental result</span> label. Cell-line and compound lists are not copied here; open the dataset to see exactly what it contains.</p>
+  <div class="panel scroll"><table class="src" id="dat-tbl"><thead><tr><th>Dataset or portal</th><th>What it holds</th><th>Licence or access</th><th>Checked</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How to read the answer</h2>
+  <div class="legend panel">
+    <div><span class="badge named">NAMED</span><p>The model card or the technical report names this context for this kind of intervention. It was part of what the model was built and tested on. That is all it says.</p></div>
+    <div><span class="badge unknown">NOT NAMED</span><p>The documents we could read do not name it. That does not mean the model fails there, and it does not mean it works. We cannot conclude either way.</p></div>
+    <div><span class="badge blocked">NOT INTENDED</span><p>The developers say the model is not for this use.</p></div>
+    <div><span class="tag t-rec">Recorded data</span><p>Every answer here is a lookup of what the documents state, so it carries this tag. It is never a prediction.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="src-h">
+  <h2 id="src-h">Where this comes from</h2>
+  <p class="sub">Checked on 2026-12-29 against the official <a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">CellGemma model card</a> and the <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" rel="noopener">technical report</a> (Apache-2.0, not peer reviewed). We read the report text through to its end. It names only a few cell lines (A549, K562, MCF7, HepG2, Jurkat, RPE1) and does not list the lines inside the Tahoe-100M, L1000 or EmeraldBay datasets, so those cannot be looked up here. The documents may change, and unofficial copies of the model have their own pages that we do not use. See <a href="sources.html">Sources &amp; licences</a>.</p>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab-ai/" rel="noopener">MoleculeLab AI</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="coverage.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
