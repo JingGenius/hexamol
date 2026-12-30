@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>HexaMol · From Molecule to Medicine</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
-<meta name="description" content="A plain-language, scroll-through map of the road from a candidate molecule to a tested medicine, and of what kind of evidence each step gives you. No models are run here and no data is collected.">
+<meta name="description" content="A plain-language, scroll-through map of the road from a candidate molecule to a tested medicine, and of what kind of evidence each step gives you. No prediction models are run here and no data is collected.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -30,7 +30,7 @@
 <section class="hero">
   <h1>HexaMol</h1>
   <p class="lede">A plain-language map of the road from a candidate molecule to a tested medicine. At every step it tells you what goes in, what comes out, and, most importantly, whether what comes out is a record, a calculation, a model's prediction, or a real experimental result.</p>
-  <div class="notice panel">HexaMol explains workflows and the limits of tools. It does not run models for you, judge efficacy or safety, recommend drugs, or collect any data. The only exception is the <a href="feedback.html">feedback form</a>, which sends what you type when you press Send. Nothing on this site is medical advice.</div>
+  <div class="notice panel">HexaMol explains workflows and the limits of tools. It does not run prediction models for you, judge efficacy or safety, or recommend drugs, and it collects no data. Two things send something out: the <a href="feedback.html">feedback form</a>, when you press Send, and the <a href="screening.html">Screening page</a>, which sends the disease and target words you search for to Open Targets and ChEMBL. Nothing on this site is medical advice.</div>
 </section>
 
 <section id="map" aria-labelledby="map-h">
@@ -57,8 +57,9 @@
 
 <section id="tools" aria-labelledby="tools-h">
   <h2 id="tools-h">Tools on this site</h2>
-  <p class="sub">Small, free, and entirely in your browser. Nothing you select or tick is sent anywhere.</p>
+  <p class="sub">Small and free. Ticks and selections stay in your browser; only the Screening page sends search words to Open Targets and ChEMBL.</p>
   <div class="cards">
+    <div class="card panel"><h3><a href="screening.html">Screening: from a disease to known active molecules</a></h3><p>Choose a disease, find a target, see molecules already measured against it, then filter and compare them. Published data and plain calculation only.</p><span class="soon">// ready to use</span></div>
     <div class="card panel"><h3><a href="guide.html">Virtual cell models: what they can and cannot do</a></h3><p>A careful guide to CellGemma: how it is used, what it was trained on, how well it did, and its known limits, with sources.</p><span class="soon">// ready to use</span></div>
     <div class="card panel"><h3><a href="scores.html">How to read these scores</a></h3><p>For each kind of number on this site and its sister site: what it represents, what it can help you decide, and what it cannot.</p><span class="soon">// ready to use</span></div>
     <div class="card panel"><h3><a href="coverage.html">Coverage checker</a></h3><p>Pick a cell line and an intervention type. The page tells you whether the model's own documentation names that context, and says plainly when it cannot tell.</p><span class="soon">// ready to use</span></div>
@@ -68,7 +69,7 @@
 
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
@@ -80,31 +81,31 @@
 
 <script>
 (function(){
-var ML="https://jinggenius.github.io/moleculelab/design.html";
+var ML="screening.html";
 var LABEL={rec:['Recorded data','t-rec'],calc:['Calculated value','t-calc'],pred:['Model prediction','t-pred'],exp:['Experimental result','t-exp']};
-var SCOPE={ml:['Tools on MoleculeLab','ml'],hx:['Guides on HexaMol','hx'],ov:['Overview only','ov']};
+var SCOPE={ml:['Tools on MoleculeLab','ml'],hx:['On HexaMol','hx'],ov:['Overview only','ov']};
 var STEPS=[
-{title:'Choose a target',label:'rec',scope:'ml',
+{title:'Choose a target',label:'rec',scope:'hx',
  why:'A target is the protein or gene a medicine is meant to act on. Choosing it is the first big bet of the whole project.',
  input:'A disease or condition.',
  output:'Candidate targets, each with the evidence that links it to the disease.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 1</a>, which uses Open Targets.',
+ where:'<a href="'+ML+'#s1">Screening, step 1</a>, which uses Open Targets.',
  watch:'A link between a target and a disease is evidence of association. It does not show that acting on that target will help patients.',
  exIn:'Alzheimer\u2019s disease.',
- exOut:'In the MoleculeLab example the chosen target is acetylcholinesterase (AChE; ChEMBL target CHEMBL220, human).'},
-{title:'Find known active molecules',label:'rec',scope:'ml',
+ exOut:'In the Screening example the chosen target is acetylcholinesterase (AChE; ChEMBL target CHEMBL220, human).'},
+{title:'Find known active molecules',label:'rec',scope:'hx',
  why:'Before designing anything new, see which molecules have already been measured against your target.',
  input:'A target.',
  output:'Molecules with recorded activity measurements against that target, with the type of measurement and the source record.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 2</a>, which uses ChEMBL.',
+ where:'<a href="'+ML+'#s2">Screening, step 2</a>, which uses ChEMBL.',
  watch:'Records come from different labs and assay set-ups, so values are not always directly comparable. Having activity on a target is not the same as being useful.',
  exIn:'AChE (CHEMBL220).',
  exOut:'A list of molecules with exact IC50 or Ki values recorded in ChEMBL.'},
-{title:'Filter and compare candidates',label:'calc',scope:'ml',
+{title:'Filter and compare candidates',label:'calc',scope:'hx',
  why:'Narrow a long list to a few molecules that fit the limits you care about, and compare them with a reference molecule.',
  input:'Structures (for example SMILES strings) and the property limits you choose.',
  output:'A shortlist, each molecule with calculated properties and a similarity score to your reference.',
- where:'<a href="'+ML+'" rel="noopener">MoleculeLab, Molecular Screening, step 3</a>, which uses RDKit in your browser.',
+ where:'<a href="'+ML+'#s3">Screening, steps 3 and 4</a>, which use RDKit in your browser.',
  watch:'Calculated properties and structural similarity do not show efficacy or safety. Similar structure does not mean similar function.',
  exIn:'The known actives from step 2, plus limits you set, for example a molecular-weight range.',
  exOut:'A shortlist with calculated properties. These come from structure and rules, not from measurements.'},

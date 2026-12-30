@@ -41,8 +41,9 @@
       <tr><td><a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener">CellGemma model card</a> (<span class="mono">google/cellgemma-e4b</span>, Google DeepMind)</td><td>Describing the model: inputs, outputs, named cell contexts, stated limitations. The table behind the <a href="coverage.html">Coverage checker</a> comes from here. The model is linked, not hosted or run here.</td><td>Apache-2.0. The licence field of the official model card says so, and the technical report says the weights, code, tokenizer and decoders are released under Apache 2.0. Some third-party pages say "research use only"; the official page is the one that counts. Many unofficial copies of this model exist; use only the official one.</td><td class="mono">Licence 2026-12-24<br>Contents 2026-12-29</td></tr>
       <tr><td><a href="https://doi.org/10.64898/2026.12.02.770332" rel="noopener">CellGemma technical report</a> (bioRxiv preprint, Wang et al.)</td><td>Evaluation results, the laboratory validation example, the authors' own list of limitations, and the dataset list the Coverage checker uses (read to the last page of the appendix). Summarised in our own words; no text is copied.</td><td>Not checked separately. This is a preprint and has not been peer reviewed. The study was funded in part by Alphabet, and several authors are Alphabet employees.</td><td class="mono">2026-12-29</td></tr>
       <tr><td><a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M" rel="noopener">Tahoe-100M</a></td><td>Named as one of the datasets the model was fine-tuned on. Nothing is copied.</td><td>CC0 1.0 (public domain), as stated on the dataset page.</td><td class="mono">2026-12</td></tr>
-      <tr><td>ChEMBL</td><td>Recorded activity data, shown through MoleculeLab, which queries it live and stores nothing.</td><td>CC BY-SA 3.0. Attribution required; adaptations must be shared under the same licence. Cite Zdrazil et al., 2024.</td><td class="mono">2026-12-14</td></tr>
-      <tr><td>Open Targets Platform</td><td>Disease&ndash;target evidence, shown through MoleculeLab.</td><td>CC0 1.0 for the platform's own data. The sources it integrates each have their own licences; those are not individually checked.</td><td class="mono">2026-12-14</td></tr>
+      <tr><td>ChEMBL</td><td>Recorded activity data, shown on the <a href="screening.html">Screening page</a> (also on MoleculeLab). Your browser queries it live; HexaMol stores nothing.</td><td>CC BY-SA 3.0. Attribution required; adaptations must be shared under the same licence. Cite Zdrazil et al., 2024.</td><td class="mono">2026-12-14</td></tr>
+      <tr><td>RDKit (MinimalLib, WebAssembly)</td><td>Structure drawing, calculated properties and similarity on the Screening page, run inside your browser. A copy is served from this site (<span class="mono">vendor/rdkit/</span>).</td><td>BSD-3-Clause (the copy of the licence is in that folder).</td><td class="mono">2026-12-30</td></tr>
+      <tr><td>Open Targets Platform</td><td>Disease&ndash;target evidence, shown on the <a href="screening.html">Screening page</a> (also on MoleculeLab). Queried live from your browser.</td><td>CC0 1.0 for the platform's own data. The sources it integrates each have their own licences; those are not individually checked.</td><td class="mono">2026-12-14</td></tr>
       <tr><td>Gray&ndash;Scott reaction&ndash;diffusion model (Gray &amp; Scott, <i>Chem. Eng. Sci.</i> 1983, 38, 29; patterns classified by Pearson, <i>Science</i> 1993, 261, 189)</td><td>The mathematics behind the logo and the still background picture. We computed the patterns ourselves from the equations. They are a mathematical model, not a picture of any real reaction or molecule.</td><td>A published equation; nothing is copied from the papers. The pictures we made are our own material (see below).</td><td class="mono">2026-12-29</td></tr>
       <tr><td><a href="https://web3forms.com" rel="noopener">Web3Forms</a></td><td>Delivers messages from the <a href="feedback.html">feedback form</a> to our contact mailbox. Used only when a visitor presses Send; the form is switched off until a key is set.</td><td>A hosted service under its own terms, which we have not reviewed in detail. It is not a data source.</td><td class="mono">Not yet checked</td></tr>
     </tbody>
@@ -67,12 +68,13 @@
 
 <section>
   <h2>What runs in your browser</h2>
-  <p class="sub">Checked on 2026-12-29. Apart from the feedback form below, nothing on this site is sent anywhere.</p>
+  <p class="sub">Checked on 2026-12-29. Apart from the feedback form and the Screening page, nothing on this site is sent anywhere.</p>
   <div class="panel" style="padding:16px 20px"><ul style="margin:0;padding-left:20px">
-    <li>No third-party scripts, fonts, trackers or cookies are loaded. Every file comes from this site itself.</li>
+    <li>No third-party scripts, fonts, trackers or cookies are loaded. Every file comes from this site itself. The only requests to other hosts are the data lookups on the Screening page.</li>
     <li>The one exception is the <a href="feedback.html">feedback form</a>. Only when you press Send, what you typed is sent to Web3Forms, which passes it to our mailbox. Nothing is sent before that.</li>
     <li>Your light or dark choice is remembered in your own browser (local storage) and is never sent to us.</li>
     <li>The moving contour lines in the background are drawn by a short script we wrote, using your graphics chip. If your browser cannot do that, or you have asked your system for reduced motion, a still picture is shown instead.</li>
+    <li>The <a href="screening.html">Screening page</a> sends the disease and target words you type to Open Targets and ChEMBL, and the activity limits you choose to ChEMBL, so those services can see them. A molecule you type in step 4 is handled only in your browser. The &ldquo;library&rdquo; there is kept in your browser&rsquo;s local storage and is separate from MoleculeLab&rsquo;s.</li>
     <li>The Coverage checker works entirely in the page. What you select stays in your browser.</li>
   </ul></div>
 </section>
@@ -84,7 +86,7 @@
 
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
