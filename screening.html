@@ -6,8 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="Choose a disease and a target, see the molecules already measured against it, then filter and compare them. Published data and plain calculation only.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231b">
-<link rel="stylesheet" href="screening.css?v=20261231b">
+<link rel="stylesheet" href="site.css?v=20261231c">
+<link rel="stylesheet" href="screening.css?v=20261231c">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -22,6 +22,7 @@
     <nav aria-label="Pages">
       <a href="map.html">The map</a>
       <a href="screening.html" aria-current="page">Screening</a>
+      <a href="structure.html">Structure</a>
       <a href="guide.html">Virtual cells</a>
       <a href="scores.html">Reading scores</a>
       <a href="coverage.html">Coverage</a>
@@ -88,7 +89,7 @@
 </section>
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
@@ -184,7 +185,7 @@ S.cand=l;$('tdir').innerHTML='<p class="note">'+Z('Choose the target:','请选�
 catch(e){$('tdir').innerHTML='<p class="note" style="color:var(--bad)">'+Z('Could not reach ChEMBL ('+esc(e.message)+').','无法连接 ChEMBL（'+esc(e.message)+'）。')+'</p>'}}
 function drawPT(){$('pgrid').innerHTML=PT.map(function(p,i){return '<button class="pc" data-pt="'+i+'"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span><span style="font-size:13px">'+esc(p[3])+'</span><em>'+esc(p[0])+' · '+p[4]+Z(' IC50/Ki values',' 个 IC50/Ki 值')+'</em></button>'}).join('')}
 function setTarget(t){S.tg=t;S.mols=[];S.view=[];$('s2').hidden=false;$('s3').hidden=true;$('s4').hidden=true;$('ares').innerHTML='';
-$('tbanner').innerHTML='<p style="margin:0"><b>'+esc(t.name)+'</b> · '+esc(t.org)+' · <a href="https://www.ebi.ac.uk/chembl/explore/target/'+esc(t.id)+'" target="_blank" rel="noopener">ChEMBL '+esc(t.id)+'</a>'+(t.sym?Z(' · gene ',' · 基因 ')+esc(t.sym):'')+(t.score!=null&&S.dis?Z(' · Open Targets score for ',' · Open Targets 分数（')+esc(S.dis.name)+Z(': ','）：')+t.score.toFixed(2):'')+'</p>'+(t.note?'<p class="note" style="margin:6px 0 0">'+esc(t.note)+'</p>':'');
+$('tbanner').innerHTML='<p style="margin:0"><b>'+esc(t.name)+'</b> · '+esc(t.org)+' · <a href="https://www.ebi.ac.uk/chembl/explore/target/'+esc(t.id)+'" target="_blank" rel="noopener">ChEMBL '+esc(t.id)+'</a>'+(t.sym?Z(' · gene ',' · 基因 ')+esc(t.sym):'')+(t.acc?' · <a href="structure.html?acc='+E(t.acc)+'&amp;name='+E(t.name)+'">See its 3D structure</a>':'')+(t.score!=null&&S.dis?Z(' · Open Targets score for ',' · Open Targets 分数（')+esc(S.dis.name)+Z(': ','）：')+t.score.toFixed(2):'')+'</p>'+(t.note?'<p class="note" style="margin:6px 0 0">'+esc(t.note)+'</p>':'');
 $('drugs').innerHTML='';loadDrugs(t);$('s2').scrollIntoView({behavior:'smooth',block:'start'})}
 /* ---- drugs with a recorded mechanism on this target ---- */
 async function loadDrugs(t,tries){var el=$('drugs');S.drugs=[];S.early=false;if(!tries){el.innerHTML='';tries=0}if(!t||!t.id)return;
@@ -372,6 +373,6 @@ var P=new URLSearchParams(location.search);if(P.get('q')&&!P.get('target')){$('d
 </script>
 <script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='./'}})()</script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-use],[data-drug]');if(!b)return;document.querySelectorAll('.used').forEach(function(x){x.classList.remove('used')});b.classList.add('used')},true)</script>
-<script src="site.js?v=20261231b"></script>
+<script src="site.js?v=20261231c"></script>
 </body>
 </html>

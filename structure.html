@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Structure · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="Look at the 3D shape of a protein target: the AlphaFold prediction and the experimental structures recorded in the PDB, kept clearly apart.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=20261231c">
+<link rel="stylesheet" href="screening.css?v=20261231c">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol home">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="40" height="40">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Pages">
+      <a href="map.html">The map</a>
+      <a href="screening.html">Screening</a>
+      <a href="structure.html" aria-current="page">Structure</a>
+      <a href="guide.html">Virtual cells</a>
+      <a href="scores.html">Reading scores</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">Structure</h1>
+  <p class="lede">See the 3D shape of the protein a medicine would act on. Two kinds of structure are shown side by side and never mixed up: a prediction from AlphaFold, and shapes that laboratories measured and the Protein Data Bank recorded.</p>
+  <div class="notice panel"><b>What this page is, and is not.</b> It shows structures; it does not dock, score or predict anything itself. A good-looking structure says nothing about whether a molecule binds, or whether it helps a patient. <b>What leaves your browser:</b> the UniProt accession you enter is sent to AlphaFold DB and to RCSB PDB, and the structure files are downloaded from them. HexaMol itself collects nothing.</div>
+</section>
+<section>
+<div class="scr">
+<div class="scc">
+  <h3>Choose a protein</h3>
+  <p class="note" style="margin-top:0">Enter a UniProt accession. From the <a href="screening.html">Screening page</a> the link in the target banner fills it in for you. Try <span class="scm">P22303</span> (human acetylcholinesterase) or <span class="scm">P00533</span> (EGFR).</p>
+  <div class="search"><input id="acc" placeholder="UniProt accession, e.g. P22303" autocomplete="off" spellcheck="false"><button class="go" id="go" type="button">Load structures</button></div>
+  <p id="msg" class="note" role="status" style="color:var(--pred)"></p>
+  <p id="who" class="note" style="margin:6px 0 0"></p>
+</div>
+
+<div class="scc" id="afc" hidden>
+  <h3>Predicted structure <span class="tag t-pred" style="font-size:12px;vertical-align:2px">Model prediction</span></h3>
+  <p class="note" style="margin-top:0">From the AlphaFold Protein Structure Database. This is a computer prediction of one shape, made from the amino-acid sequence alone. It is not a measurement.</p>
+  <div id="afinfo" class="note"></div>
+</div>
+
+<div class="scc" id="pdbc" hidden>
+  <h3>Experimental structures <span class="tag t-rec" style="font-size:12px;vertical-align:2px">Recorded data</span></h3>
+  <p class="note" style="margin-top:0">Structures that laboratories determined and deposited in the Protein Data Bank (RCSB PDB). The method and resolution say how well each one is determined; a smaller resolution number means finer detail.</p>
+  <label class="note" style="display:inline-flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="lig" checked> Only entries with a small molecule bound</label>
+  <div id="pdbl"></div>
+</div>
+
+<div class="scc" id="vwc" hidden>
+  <h3 id="vt">Viewer</h3>
+  <p id="vsub" class="note" style="margin-top:0"></p>
+  <div id="view" style="position:relative;width:100%;height:520px;border-radius:10px;overflow:hidden;border:1px solid var(--line)"></div>
+  <div class="ctr" style="margin-top:8px"><button class="sm o" id="rs" type="button">Reset view</button><button class="sm o" id="sp" type="button">Pause / spin</button><span id="vleg" class="note" style="margin:0"></span></div>
+  <div id="vlig" class="ctr" style="margin-top:6px"></div>
+</div>
+
+<div class="scc" id="src">
+  <h3>Sources and methods</h3>
+  <ul style="margin:0 0 0 18px;padding:0;line-height:1.7">
+    <li>Predicted structures: <a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold Protein Structure Database</a> (EMBL-EBI and Google DeepMind), licence CC BY 4.0, checked 2026-12-31 on the database&rsquo;s download page. If you use a prediction, cite Jumper et al., <i>Nature</i> 2021, and Fleming et al., <i>J. Mol. Biol.</i> 2025. The database has one model per protein, and does not include viral proteins.</li>
+    <li>Colour of the prediction: the model&rsquo;s own per-residue confidence score (pLDDT, 0 to 100). It tells you how sure the model is about each part&rsquo;s local shape. It does not tell you whether a molecule binds.</li>
+    <li>Experimental structures: <a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB Protein Data Bank</a>, searched and read through its public web services. The PDB archive data are in the public domain (CC0 1.0); the page for the web services says they follow the RCSB PDB usage policies.</li>
+    <li>3D viewer: 3Dmol.js (BSD-3-Clause), served from this site. Cite Rego &amp; Koes, <i>Bioinformatics</i> 2015, if you use it.</li>
+    <li>Limits: a PDB entry may cover only part of the protein, may hold a mutant, or may have been made under unusual conditions. A bound molecule in a PDB file shows what was in that experiment. It is not evidence that the molecule is a good medicine.</li>
+  </ul>
+</div>
+</div>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab/" rel="noopener">MoleculeLab</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="vendor/3dmol/3Dmol-min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=encodeURIComponent;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var V=null,spin=false,cur=null,seq=0;
+function bgc(){return document.documentElement.dataset.theme==='light'?'#ffffff':'#0b1220'}
+function viewer(){if(!V){V=$3Dmol.createViewer($('view'),{backgroundColor:bgc()})}else V.setBackgroundColor(bgc());return V}
+function say(t){$('msg').textContent=t||''}
+function plddt(a){var b=a.b;return b>90?0x0053d6:b>70?0x65cbf3:b>50?0xffdb13:0xff7d45}
+function legend(){return ['Very high (&gt;90)|#0053d6','Confident (70-90)|#65cbf3','Low (50-70)|#ffdb13','Very low (&lt;50)|#ff7d45'].map(function(x){var p=x.split('|');return '<span style="margin-right:12px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+p[1]+';vertical-align:-1px"></span> '+p[0]+'</span>'}).join('')}
+async function getText(u){var r=await fetch(u);if(!r.ok){var e=new Error('HTTP '+r.status);e.st=r.status;throw e}return r.text()}
+async function getJson(u,o){var r=await fetch(u,o);if(!r.ok){var e=new Error('HTTP '+r.status);e.st=r.status;throw e}if(r.status===204)return null;return r.json()}
+function show(model,fmt,mode,title,sub){$('vwc').hidden=false;var v=viewer();v.resize();v.removeAllModels();v.removeAllSurfaces();v.addModel(model,fmt);cur={mode:mode};
+if(mode==='af'){v.setStyle({},{cartoon:{colorfunc:plddt}});$('vleg').innerHTML=legend()}
+else{v.setStyle({},{cartoon:{color:'spectrum'}});v.setStyle({resn:['HOH','WAT']},{});v.setStyle({hetflag:true,not:{resn:['HOH','WAT']}},{stick:{colorscheme:'greenCarbon',radius:.18}});$('vleg').textContent='Rainbow from the first to the last residue. Sticks are molecules other than protein and water.'}
+v.zoomTo();v.render();$('vwc').hidden=false;$('vt').textContent=title;$('vsub').textContent=sub;
+var lg=[];if(mode!=='af'){var seen={};v.selectedAtoms({hetflag:true}).forEach(function(a){if(a.resn!=='HOH'&&a.resn!=='WAT'&&!seen[a.resn]){seen[a.resn]=1;lg.push(a.resn)}})}
+$('vlig').innerHTML=lg.length?'<span class="note" style="margin:0">Bound molecules in this file (click to zoom):</span>'+lg.slice(0,12).map(function(n){return '<button class="chip" data-lig="'+esc(n)+'" type="button">'+esc(n)+'</button>'}).join(''):'';
+$('vwc').scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function loadAF(acc,my){
+ try{var j=await getJson('https://alphafold.ebi.ac.uk/api/prediction/'+E(acc));if(my!==seq)return;var m=Array.isArray(j)?j[0]:j;if(!m)throw Object.assign(new Error('none'),{st:404});
+ var url=m.pdbUrl,fmt='pdb';if(!url){url=m.cifUrl;fmt='cif'}
+ var id=m.modelEntityId||m.entryId||('AF-'+acc+'-F1');
+ $('afc').hidden=false;
+ $('afinfo').innerHTML='<p style="margin:0">'+esc(id)+(m.gene?' · gene '+esc(m.gene):'')+(m.uniprotDescription?' · '+esc(m.uniprotDescription):'')+'</p><p style="margin:4px 0 0">Model version '+esc(m.latestVersion||'?')+(m.modelCreatedDate?', created '+esc(String(m.modelCreatedDate).slice(0,10)):'')+(m.globalMetricValue!=null?'. Mean pLDDT '+esc(Number(m.globalMetricValue).toFixed(1)):'')+'. <a href="https://alphafold.ebi.ac.uk/entry/'+E(acc)+'" target="_blank" rel="noopener">Open the AlphaFold DB entry</a></p><p style="margin:8px 0 0"><button class="sm" id="afv" type="button">Show this prediction in the viewer</button></p>';
+ $('afv').onclick=async function(){try{var t=await getText(url);show(t,fmt,'af','Predicted structure: '+id,'Model prediction. Coloured by the model\u2019s own confidence (pLDDT).')}catch(e){say('Could not download the AlphaFold file ('+e.message+').')}};
+ $('afv').click()}
+ catch(e){if(my!==seq)return;$('afc').hidden=false;$('afinfo').innerHTML=(e.st===404?'AlphaFold DB has no model for <b>'+esc(acc)+'</b>. It does not cover viral proteins, and very long proteins may be missing.':'Could not reach AlphaFold DB ('+esc(e.message)+'). Open <a href="https://alphafold.ebi.ac.uk/entry/'+E(acc)+'" target="_blank" rel="noopener">the entry on its own site</a> instead.')}}
+async function loadPDB(acc,my){
+ $('pdbc').hidden=false;$('pdbl').innerHTML='<p class="note">Searching the PDB…</p>';
+ var nodes=[{type:'terminal',service:'text',parameters:{attribute:'rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession',operator:'exact_match',value:acc}},{type:'terminal',service:'text',parameters:{attribute:'rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_name',operator:'exact_match',value:'UniProt'}}];
+ if($('lig').checked)nodes.push({type:'terminal',service:'text',parameters:{attribute:'rcsb_entry_info.nonpolymer_entity_count',operator:'greater',value:0}});
+ var q={query:{type:'group',logical_operator:'and',nodes:nodes},return_type:'entry',request_options:{paginate:{start:0,rows:12},sort:[{sort_by:'rcsb_entry_info.resolution_combined',direction:'asc'}]}};
+ try{var j=await getJson('https://search.rcsb.org/rcsbsearch/v2/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});if(my!==seq)return;
+  if(!j||!j.result_set||!j.result_set.length){$('pdbl').innerHTML='<p class="note">No experimental structure in the PDB matches this accession'+($('lig').checked?' with a small molecule bound. Untick the box above to include all entries.':'.')+' <a href="https://www.rcsb.org/search?request='+E(JSON.stringify({query:{type:'terminal',service:'text',parameters:{attribute:'rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession',operator:'exact_match',value:acc}},return_type:'entry'}))+'" target="_blank" rel="noopener">Check on the RCSB site</a></p>';return}
+  var ids=j.result_set.map(function(x){return x.identifier});
+  var rows=await Promise.all(ids.map(function(id){return getJson('https://data.rcsb.org/rest/v1/core/entry/'+E(id)).then(function(d){return {id:id,d:d}}).catch(function(){return {id:id,d:null}})}));
+  if(my!==seq)return;
+  $('pdbl').innerHTML='<p class="note" style="margin-top:0">'+esc(j.total_count)+' matching entries. Showing the '+ids.length+' with the finest resolution (best first).</p><div style="overflow-x:auto"><table class="tl"><thead><tr><th>PDB ID</th><th>Title</th><th>Method</th><th>Resolution (Å)</th><th>Released</th><th>Small molecules</th><th></th></tr></thead><tbody>'+rows.map(function(r){var d=r.d||{},ei=d.rcsb_entry_info||{},ex=(d.exptl&&d.exptl[0])||{},rs=ei.resolution_combined&&ei.resolution_combined[0];return '<tr><td><a href="https://www.rcsb.org/structure/'+esc(r.id)+'" target="_blank" rel="noopener"><b>'+esc(r.id)+'</b></a></td><td>'+esc((d.struct&&d.struct.title)||'(details could not be loaded)')+'</td><td>'+esc(ex.method||'')+'</td><td>'+(rs!=null?Number(rs).toFixed(2):'&mdash;')+'</td><td>'+esc(((d.rcsb_accession_info&&d.rcsb_accession_info.initial_release_date)||'').slice(0,10))+'</td><td>'+(ei.nonpolymer_entity_count!=null?esc(ei.nonpolymer_entity_count):'&mdash;')+'</td><td><button class="sm" data-pdb="'+esc(r.id)+'" type="button">View</button></td></tr>'}).join('')+'</tbody></table></div>'}
+ catch(e){if(my!==seq)return;$('pdbl').innerHTML='<p class="note" style="color:var(--pred)">Could not search the PDB ('+esc(e.message)+'). <a href="https://www.rcsb.org/search" target="_blank" rel="noopener">Search on the RCSB site</a> instead.</p>'}}
+async function viewPDB(id,btn){var old=btn.textContent;btn.textContent='Loading…';btn.disabled=true;
+ try{var t,f='pdb';try{t=await getText('https://files.rcsb.org/download/'+E(id)+'.pdb')}catch(e){f='cif';t=await getText('https://files.rcsb.org/download/'+E(id)+'.cif')}
+  show(t,f,'pdb','Experimental structure: '+id,'Recorded data. A structure measured in a laboratory and deposited in the PDB.')}
+ catch(e){say('Could not download '+id+' ('+e.message+').')}
+ btn.textContent=old;btn.disabled=false}
+function go(){var acc=$('acc').value.trim().toUpperCase();say('');if(!/^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$/.test(acc)){say('That does not look like a UniProt accession (for example P22303). Check it and try again.');return}
+ var my=++seq;$('afc').hidden=true;$('pdbc').hidden=true;$('vwc').hidden=true;loadAF(acc,my);loadPDB(acc,my);history.replaceState(null,'','?acc='+E(acc))}
+$('go').onclick=go;$('acc').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+$('lig').onchange=function(){var acc=$('acc').value.trim().toUpperCase();if(acc){loadPDB(acc,++seq)}};
+document.addEventListener('click',function(e){var b;if((b=e.target.closest('[data-pdb]'))){viewPDB(b.dataset.pdb,b);return}
+ if((b=e.target.closest('[data-lig]'))){var v=viewer();v.zoomTo({resn:b.dataset.lig});v.render();return}});
+$('rs').onclick=function(){if(V){V.zoomTo();V.render()}};
+$('sp').onclick=function(){if(!V)return;spin=!spin;V.spin(spin)};
+var P=new URLSearchParams(location.search);if(P.get('acc')){$('acc').value=P.get('acc');if(P.get('name'))$('who').textContent='Target from Screening: '+P.get('name');go()}
+})();
+</script>
+<script src="site.js?v=20261231c"></script>
+</body>
+</html>

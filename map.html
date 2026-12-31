@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="A plain-language, scroll-through map of the road from a candidate molecule to a tested medicine, and of what kind of evidence each step gives you.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231b">
+<link rel="stylesheet" href="site.css?v=20261231c">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -21,6 +21,7 @@
     <nav aria-label="Pages">
       <a href="map.html" aria-current="page">The map</a>
       <a href="screening.html">Screening</a>
+      <a href="structure.html">Structure</a>
       <a href="guide.html">Virtual cells</a>
       <a href="scores.html">Reading scores</a>
       <a href="coverage.html">Coverage</a>
@@ -33,7 +34,7 @@
 
 <section class="hero">
   <h1 style="font-size:68px">The map</h1>
-  <p class="lede">The road from a candidate molecule to a tested medicine, in seven steps. At every step it tells you what goes in, what comes out, and whether what comes out is a record, a calculation, a model's prediction, or a real experimental result.</p>
+  <p class="lede">The road from a candidate molecule to a tested medicine, in eight steps. At every step it tells you what goes in, what comes out, and whether what comes out is a record, a calculation, a model's prediction, or a real experimental result.</p>
 </section>
 
 <section id="map" aria-labelledby="map-h">
@@ -41,7 +42,7 @@
   <p class="sub">Scroll down and follow the light from one step to the next. Select a step to open it: what you put in, what you get out, what kind of evidence it is, and what to watch out for. A worked example (Alzheimer's disease, target AChE) runs through every step.</p>
   <div class="flow" id="flow">
     <svg class="flow-svg" id="flow-svg" aria-hidden="true"></svg>
-    <ol class="steps" id="steps" aria-label="Seven steps of drug development"></ol>
+    <ol class="steps" id="steps" aria-label="Eight steps of drug development"></ol>
     <noscript><p class="sub">The step-by-step map needs JavaScript. Nothing else on this site does.</p></noscript>
   </div>
   <p style="margin:26px 0 0"><button class="btn" id="tour" type="button">Walk through the example from step 1</button></p>
@@ -60,7 +61,7 @@
 
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
@@ -100,6 +101,14 @@ var STEPS=[
  watch:'Calculated properties and structural similarity do not show efficacy or safety. Similar structure does not mean similar function.',
  exIn:'The known actives from step 2, plus limits you set, for example a molecular-weight range.',
  exOut:'A shortlist with calculated properties. These come from structure and rules, not from measurements.'},
+{title:'Look at the target\u2019s 3D shape',label:'rec',scope:'hx',
+ why:'A medicine acts on a protein with a physical shape. Seeing that shape helps you judge what a molecule would have to fit, and how much is actually known.',
+ input:'The protein\u2019s UniProt accession, carried over from the target you chose.',
+ output:'Two kinds of structure, shown separately: a computer prediction from AlphaFold (model prediction) and shapes measured in laboratories and recorded in the Protein Data Bank (recorded data).',
+ where:'<a href="structure.html">Structure page</a>, which uses AlphaFold DB and RCSB PDB.',
+ watch:'A predicted shape is one conformation and has no bound molecule. A PDB entry may cover only part of the protein, or a mutant. Neither tells you whether a molecule binds.',
+ exIn:'AChE (UniProt P22303).',
+ exOut:'One AlphaFold model coloured by its own confidence, and a list of PDB entries, many with small molecules bound, to open in the viewer.'},
 {title:'Ask a virtual cell model',label:'pred',scope:'hx',
  why:'A virtual cell model estimates how the gene activity of a cell may shift after a treatment, before anyone goes to the bench.',
  input:'One molecule\u2019s structure (SMILES), a concentration, and a cell context that the model documents.',
@@ -234,6 +243,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 layout();
 })();
 </script>
-<script src="site.js?v=20261231b"></script>
+<script src="site.js?v=20261231c"></script>
 </body>
 </html>

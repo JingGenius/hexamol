@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="A plain-language, scroll-through map of the road from a candidate molecule to a tested medicine, and of what kind of evidence each step gives you. No prediction models are run here and no data is collected.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231b">
+<link rel="stylesheet" href="site.css?v=20261231c">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -21,6 +21,7 @@
     <nav aria-label="Pages">
       <a href="map.html">The map</a>
       <a href="screening.html">Screening</a>
+      <a href="structure.html">Structure</a>
       <a href="guide.html">Virtual cells</a>
       <a href="scores.html">Reading scores</a>
       <a href="coverage.html">Coverage</a>
@@ -39,8 +40,9 @@
 <section aria-labelledby="go-h">
   <h2 id="go-h">Where to start</h2>
   <div class="bigs">
-    <a class="big panel" href="map.html"><h3>The map</h3><p>Seven steps from a candidate molecule to a tested medicine, with a worked example. Scroll and follow the light.</p><span class="soon">// overview</span></a>
+    <a class="big panel" href="map.html"><h3>The map</h3><p>Eight steps from a candidate molecule to a tested medicine, with a worked example. Scroll and follow the light.</p><span class="soon">// overview</span></a>
     <a class="big panel" href="screening.html"><h3>Screening</h3><p>Choose a disease, find a target, see molecules already measured against it, then filter and compare them.</p><span class="tag t-rec">Recorded data</span></a>
+    <a class="big panel" href="structure.html"><h3>Structure</h3><p>See a protein target in 3D: the AlphaFold prediction and the experimental structures in the PDB, kept clearly apart.</p><span class="tag t-pred">Model prediction</span> <span class="tag t-rec">Recorded data</span></a>
     <a class="big panel" href="guide.html"><h3>Virtual cell models</h3><p>What a model such as CellGemma gives you, what it was trained on, how well it did, and its known limits.</p><span class="tag t-pred">Model prediction</span></a>
     <a class="big panel" href="scores.html"><h3>Reading scores</h3><p>For each kind of number on this site: what it represents, what it can help you decide, and what it cannot.</p><span class="soon">// guide</span></a>
     <a class="big panel" href="coverage.html"><h3>Coverage checker</h3><p>Does a model&rsquo;s own documentation name your cell context and kind of intervention? Says plainly when it cannot tell.</p><span class="tag t-rec">Recorded data</span></a>
@@ -60,12 +62,12 @@
 </section>
 
 <section>
-  <div class="notice panel" style="margin-top:44px">HexaMol explains workflows and the limits of tools. It does not run prediction models for you, judge efficacy or safety, or recommend drugs, and it collects no data. Two things send something out: the <a href="feedback.html">feedback form</a>, when you press Send, and the <a href="screening.html">Screening page</a>, which sends the disease and target words you search for to Open Targets and ChEMBL. Nothing on this site is medical advice.</div>
+  <div class="notice panel" style="margin-top:44px">HexaMol explains workflows and the limits of tools. It does not run prediction models for you, judge efficacy or safety, or recommend drugs, and it collects no data. Three things send something out: the <a href="feedback.html">feedback form</a>, when you press Send; the <a href="screening.html">Screening page</a>, which sends the disease and target words you search for to Open Targets and ChEMBL; and the <a href="structure.html">Structure page</a>, which sends a protein accession to AlphaFold DB and RCSB PDB. Nothing on this site is medical advice.</div>
 </section>
 
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
@@ -75,6 +77,6 @@
 </footer>
 </div>
 
-<script src="site.js?v=20261231b"></script>
+<script src="site.js?v=20261231c"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="Where HexaMol's information comes from, under what licence, and when it was checked.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231b">
+<link rel="stylesheet" href="site.css?v=20261231c">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -21,6 +21,7 @@
     <nav aria-label="Pages">
       <a href="map.html">The map</a>
       <a href="screening.html">Screening</a>
+      <a href="structure.html">Structure</a>
       <a href="guide.html">Virtual cells</a>
       <a href="scores.html">Reading scores</a>
       <a href="coverage.html">Coverage</a>
@@ -46,6 +47,9 @@
       <tr><td><a href="https://doi.org/10.64898/2026.12.02.770332" rel="noopener">CellGemma technical report</a> (bioRxiv preprint, Wang et al.)</td><td>Evaluation results, the laboratory validation example, the authors' own list of limitations, and the dataset list the Coverage checker uses (read to the last page of the appendix). Summarised in our own words; no text is copied.</td><td>Not checked separately. This is a preprint and has not been peer reviewed. The study was funded in part by Alphabet, and several authors are Alphabet employees.</td><td class="mono">2026-12-29</td></tr>
       <tr><td><a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M" rel="noopener">Tahoe-100M</a></td><td>Named as one of the datasets the model was fine-tuned on. Nothing is copied.</td><td>CC0 1.0 (public domain), as stated on the dataset page.</td><td class="mono">2026-12</td></tr>
       <tr><td>ChEMBL</td><td>Recorded activity data, shown on the <a href="screening.html">Screening page</a> (also on MoleculeLab). Your browser queries it live; HexaMol stores nothing.</td><td>CC BY-SA 3.0. Attribution required; adaptations must be shared under the same licence. Cite Zdrazil et al., 2024.</td><td class="mono">2026-12-14</td></tr>
+      <tr><td>AlphaFold Protein Structure Database</td><td>Predicted protein structures and their per-residue confidence, shown on the <a href="structure.html">Structure page</a>. Queried live from your browser. These are model predictions, not measurements.</td><td>CC BY 4.0 (stated on the database&rsquo;s download page). Please cite Jumper et al., <i>Nature</i> 2021, and Fleming et al., <i>J. Mol. Biol.</i> 2025.</td><td class="mono">2026-12-31</td></tr>
+      <tr><td>RCSB Protein Data Bank</td><td>Experimentally determined structures: search, entry details and coordinate files, shown on the <a href="structure.html">Structure page</a>. Queried live from your browser. Its web services follow the RCSB PDB usage policies, with rate limits.</td><td>PDB archive data are in the public domain (CC0 1.0). The terms of the web services themselves were not checked in detail.</td><td class="mono">2026-12-31</td></tr>
+      <tr><td>3Dmol.js 2.0.1</td><td>The 3D viewer on the Structure page, run inside your browser. A copy is served from this site (<span class="mono">vendor/3dmol/</span>).</td><td>BSD-3-Clause (the copy of the licence is in that folder). Its authors ask for citation of Rego &amp; Koes, <i>Bioinformatics</i> 2015.</td><td class="mono">2026-12-31</td></tr>
       <tr><td>RDKit (MinimalLib, WebAssembly)</td><td>Structure drawing, calculated properties and similarity on the Screening page, run inside your browser. A copy is served from this site (<span class="mono">vendor/rdkit/</span>).</td><td>BSD-3-Clause (the copy of the licence is in that folder).</td><td class="mono">2026-12-30</td></tr>
       <tr><td>Open Targets Platform</td><td>Disease&ndash;target evidence, shown on the <a href="screening.html">Screening page</a> (also on MoleculeLab). Queried live from your browser.</td><td>CC0 1.0 for the platform's own data. The sources it integrates each have their own licences; those are not individually checked.</td><td class="mono">2026-12-14</td></tr>
       <tr><td>Gray&ndash;Scott reaction&ndash;diffusion model (Gray &amp; Scott, <i>Chem. Eng. Sci.</i> 1983, 38, 29; patterns classified by Pearson, <i>Science</i> 1993, 261, 189)</td><td>The mathematics behind the logo and the still background picture. We computed the patterns ourselves from the equations. They are a mathematical model, not a picture of any real reaction or molecule.</td><td>A published equation; nothing is copied from the papers. The pictures we made are our own material (see below).</td><td class="mono">2026-12-29</td></tr>
@@ -72,13 +76,14 @@
 
 <section>
   <h2>What runs in your browser</h2>
-  <p class="sub">Checked on 2026-12-29. Apart from the feedback form and the Screening page, nothing on this site is sent anywhere.</p>
+  <p class="sub">Checked on 2026-12-31. Apart from the feedback form, the Screening page and the Structure page, nothing on this site is sent anywhere.</p>
   <div class="panel" style="padding:16px 20px"><ul style="margin:0;padding-left:20px">
-    <li>No third-party scripts, fonts, trackers or cookies are loaded. Every file comes from this site itself. The only requests to other hosts are the data lookups on the Screening page.</li>
+    <li>No third-party scripts, fonts, trackers or cookies are loaded. Every file comes from this site itself. The only requests to other hosts are the data lookups on the Screening and Structure pages.</li>
     <li>The one exception is the <a href="feedback.html">feedback form</a>. Only when you press Send, what you typed is sent to Web3Forms, which passes it to our mailbox. Nothing is sent before that.</li>
     <li>Your light or dark choice is remembered in your own browser (local storage) and is never sent to us.</li>
     <li>The moving contour lines in the background are drawn by a short script we wrote, using your graphics chip. If your browser cannot do that, or you have asked your system for reduced motion, a still picture is shown instead.</li>
     <li>The <a href="screening.html">Screening page</a> sends the disease and target words you type to Open Targets and ChEMBL, and the activity limits you choose to ChEMBL, so those services can see them. A molecule you type in step 4 is handled only in your browser. The &ldquo;library&rdquo; there is kept in your browser&rsquo;s local storage and is separate from MoleculeLab&rsquo;s.</li>
+    <li>The <a href="structure.html">Structure page</a> sends the UniProt accession you enter (or that the Screening page passes on) to AlphaFold DB and to RCSB PDB, and downloads structure files from them, so those services can see it. The 3D viewer itself runs only in your browser.</li>
     <li>The Coverage checker works entirely in the page. What you select stays in your browser.</li>
   </ul></div>
 </section>
@@ -90,7 +95,7 @@
 
 <footer>
   <div>
-    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
     <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
   </div>
   <div>
@@ -99,6 +104,6 @@
   </div>
 </footer>
 </div>
-<script src="site.js?v=20261231b"></script>
+<script src="site.js?v=20261231c"></script>
 </body>
 </html>
