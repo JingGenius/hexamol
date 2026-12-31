@@ -79,3 +79,7 @@ if(bg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(){
  requestAnimationFrame(frame);
 })()}
 })();
+
+(function(){var b=document.createElement('button');b.type='button';b.id='totop';b.setAttribute('aria-label','Back to top');b.title='Back to top';b.textContent='\u2191';document.body.appendChild(b);
+addEventListener('scroll',function(){b.className=window.scrollY>500?'on':''},{passive:true});
+b.onclick=function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}})();
