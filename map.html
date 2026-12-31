@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="A plain-language, scroll-through map of the road from a candidate molecule to a tested medicine, and of what kind of evidence each step gives you.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231">
+<link rel="stylesheet" href="site.css?v=20261231b">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -188,7 +188,7 @@ function update(){
  for(i=0;i<n;i++){
   var lit=1;
   if(!reduce){if(ref<geo[i].dt)lit=i>0?f[i-1]:1;else if(ref>geo[i].db)lit=i<n-1?1-f[i]:1}
-  items[i].style.setProperty('--lit',lit.toFixed(3));
+  var st=items[i].style;st.setProperty('--lit',lit.toFixed(3));st.setProperty('--fp',Math.max(0,Math.min(100,(lit-.55)*222)).toFixed(0)+'%');st.setProperty('--bp',(lit*100).toFixed(0)+'%');st.setProperty('--gp',(lit*40).toFixed(0)+'%');st.setProperty('--gw',(lit*26).toFixed(0)+'px');
  }
  conns.forEach(function(c,i){
   c.prog.setAttribute('stroke-dashoffset',String(1-f[i]));
@@ -234,6 +234,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 layout();
 })();
 </script>
-<script src="site.js?v=20261231"></script>
+<script src="site.js?v=20261231b"></script>
 </body>
 </html>
