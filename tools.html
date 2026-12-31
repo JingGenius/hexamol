@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Other tools · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="Links to outside tools for docking and binding prediction, with what each one does, what it does not do, and its licence. HexaMol does not run them.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=20261231c">
+<link rel="stylesheet" href="screening.css?v=20261231c">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol home">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="40" height="40">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Pages">
+      <a href="map.html">The map</a>
+      <a href="screening.html">Screening</a>
+      <a href="structure.html">Structure</a>
+      <a href="guide.html">Virtual cells</a>
+      <a href="scores.html">Reading scores</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:60px">Other tools</h1>
+  <p class="lede">Docking and binding prediction need computing power that a web page cannot offer. So HexaMol does not run these tools. This page only points to them, and says plainly what each one gives you and what it does not.</p>
+  <div class="notice panel"><b>Read this first.</b> Whatever these tools output is a model&rsquo;s estimate. A good score, a neat pose or a high confidence number does not show that a molecule binds, works or is safe. Only experiments can show that. HexaMol does not endorse any tool, and the links go to other sites that we do not control.</div>
+</section>
+<section>
+<div class="scr"><div class="scc">
+  <div style="overflow-x:auto"><table class="tl"><thead><tr><th>Tool</th><th>What it does</th><th>What it does not do, and how you use it</th><th>Licence</th><th>Checked</th></tr></thead><tbody>
+      <tr><td><a href="https://github.com/jwohlwend/boltz" target="_blank" rel="noopener"><b>Boltz (Boltz-1, Boltz-2)</b></a><br><span class="tag t-pred" style="font-size:11px">Model prediction</span></td><td>Predicts the 3D structure of a protein with a bound molecule. Boltz-2 also outputs an affinity estimate.</td><td>Runs on your own computer or a rented one; it is code, not a web page, and a graphics card is strongly advised. An affinity estimate is a model prediction. It does not say the molecule works or is safe.</td><td>MIT (code), per the repository page</td><td class="mono">2026-11-19</td></tr>
+      <tr><td><a href="https://github.com/chaidiscovery/chai-lab" target="_blank" rel="noopener"><b>Chai-1 (chai-lab)</b></a><br><span class="tag t-pred" style="font-size:11px">Model prediction</span></td><td>Predicts structures of proteins, small molecules and their complexes.</td><td>Code to run yourself, with a graphics card. It gives a predicted shape and confidence scores, not a measured binding strength.</td><td>Apache 2.0 for code and weights, per the README</td><td class="mono">2026-12-05</td></tr>
+      <tr><td><a href="https://github.com/gcorso/DiffDock" target="_blank" rel="noopener"><b>DiffDock</b></a><br><span class="tag t-pred" style="font-size:11px">Model prediction</span></td><td>Docking: proposes where a small molecule may sit on a protein.</td><td>Code to run yourself; a graphics card is recommended. A proposed pose is a model prediction, and it does not give a reliable binding strength.</td><td>MIT, per the repository page</td><td class="mono">2026-10-28</td></tr>
+      <tr><td><a href="https://github.com/ccsb-scripps/AutoDock-Vina" target="_blank" rel="noopener"><b>AutoDock Vina</b></a><br><span class="tag t-pred" style="font-size:11px">Model prediction</span></td><td>Classical docking program: proposes poses and gives a docking score.</td><td>Code to run yourself. The docking score is a rough ranking aid. It is not a measured affinity.</td><td>Apache-2.0, per the repository page</td><td class="mono">2026-10-20</td></tr>
+      <tr><td><a href="https://github.com/maabuu/posebusters" target="_blank" rel="noopener"><b>PoseBusters</b></a><br><span class="tag t-calc" style="font-size:11px">Calculated value</span></td><td>A set of checks on whether a predicted pose is physically sensible (for example bond lengths, clashes).</td><td>Code to run yourself. Passing the checks means a pose is plausible. It does not mean the molecule binds.</td><td>MIT, per the repository page</td><td class="mono">2026-12-28</td></tr>
+      <tr><td><a href="https://alphafoldserver.com/" target="_blank" rel="noopener"><b>AlphaFold Server</b></a><br><span class="tag t-pred" style="font-size:11px">Model prediction</span></td><td>A web service that predicts structures of protein complexes, including some with small molecules.</td><td>Needs a sign-in on the service&rsquo;s own site. Its terms were not readable when we checked, so read them yourself before use. Secondary notes we hold say use is limited to non-commercial work and that outputs must not be used to predict protein&ndash;ligand interactions automatically. Treat that as unconfirmed.</td><td>See the service&rsquo;s own terms (not verified here)</td><td class="mono">not readable</td></tr>
+      <tr><td><a href="https://www.bindingdb.org/" target="_blank" rel="noopener"><b>BindingDB</b></a><br><span class="tag t-rec" style="font-size:11px">Recorded data</span></td><td>A database of measured binding strengths (Ki, Kd, IC50) between proteins and small molecules.</td><td>Measured values from papers and patents, so these are Recorded data, not predictions. Values from different labs and assays are not always comparable. Its web service was not tested from a browser, so HexaMol links to it only.</td><td>CC BY 4.0 for data curated by BindingDB; CC BY-SA 3.0 for data imported from ChEMBL (as stated on its info page)</td><td class="mono">2026-12-31</td></tr>
+  </tbody></table></div>
+  <p class="note">Licences are read from each project&rsquo;s own page on the date shown (the copy of the page that was available to us on that date). Code licences and licences for model weights or outputs can differ, so check the exact terms before you rely on them. If a link has moved, tell us through the <a href="feedback.html">feedback page</a>.</p>
+</div></div>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="tools.html">Other tools</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab/" rel="noopener">MoleculeLab</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="site.js?v=20261231c"></script>
+</body>
+</html>
