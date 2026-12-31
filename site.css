@@ -1,3 +1,11 @@
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark;
 --bg:#070b12;--panel:rgba(16,24,38,.78);--line:rgba(80,220,255,.18);--line2:rgba(150,180,210,.24);
 --cy:#3fe0ff;--mg:#b06bff;--ink:#e6f1ff;--ink2:#b9cbe0;--dim:#8aa0b8;
@@ -8,8 +16,8 @@
 --sans:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
 :root[data-theme="light"]{color-scheme:light;
 --bg:#f4f7fb;--panel:rgba(255,255,255,.88);--line:rgba(20,60,100,.16);--line2:rgba(20,50,90,.22);
---cy:#0a7aa5;--mg:#7c46d6;--ink:#14212f;--ink2:#34475b;--dim:#52667b;
---rec:#0a7aa5;--calc:#7c46d6;--pred:#a45500;--exp:#12804f;
+--cy:#08709a;--mg:#7c46d6;--ink:#14212f;--ink2:#34475b;--dim:#52667b;
+--rec:#08709a;--calc:#7c46d6;--pred:#a45500;--exp:#0f7545;
 --s1:#c9254a;--s2:#c01f84;--s3:#9b26b5;--s4:#5b3fd0;--s5:#2f5fd0;--s6:#1768ad;--s7:#0e7c86;--s8:#12804f;
 --h1a:#0e2236;--shadow:0 1px 2px rgba(20,40,70,.07),0 8px 28px rgba(20,40,70,.09);
 --glow:transparent;--dotc:#14212f;--bgop:.065}
@@ -142,6 +150,7 @@ html{scroll-padding-top:76px}
 .big h3{margin:0;font-size:21px}
 .big p{margin:0;font-size:14.5px;color:var(--ink2);flex:1}
 .big .tag,.big .soon{align-self:flex-start}
+.big .tags{display:flex;flex-wrap:wrap;gap:8px}
 #totop{position:fixed;right:22px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(6px);z-index:60}
 #totop.on{opacity:1;pointer-events:auto}
 #totop:hover{border-color:var(--cy);color:var(--cy)}

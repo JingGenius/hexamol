@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
 <meta name="description" content="The checks between a prediction and a bench experiment, cheapest first. Ticks stay in your browser.">
 <script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=20261231c">
+<link rel="stylesheet" href="site.css?v=20261231g">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -59,6 +59,6 @@ try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){s={}}
 function upd(){var k=0;b.forEach(function(x){if(x.checked)k++});c.textContent=k}
 b.forEach(function(x){x.checked=!!s[x.dataset.i];x.addEventListener('change',function(){if(x.checked)s[x.dataset.i]=1;else delete s[x.dataset.i];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}upd()})});
 document.getElementById('reset').addEventListener('click',function(){s={};b.forEach(function(x){x.checked=false});try{localStorage.removeItem(K)}catch(e){}upd()});upd()})();</script>
-<script src="site.js?v=20261231c"></script>
+<script src="site.js?v=20261231g"></script>
 </body>
 </html>
