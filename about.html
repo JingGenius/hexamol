@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About &amp; terms · HexaMol</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/hexamol-icon.svg">
+<meta name="description" content="What HexaMol is, what it is not, what it collects, and the terms of use.">
+<script>try{var t=localStorage.getItem('hexamol-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=20261231h">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="./" aria-label="HexaMol home">
+    <img class="mark" src="assets/logo/hexamol-icon.svg" alt="" width="40" height="40">
+    <span class="lt"><b>HexaMol</b><small>From Molecule to Medicine</small></span>
+  </a>
+  <div class="hbar">
+    <nav aria-label="Pages">
+      <a href="map.html">The map</a>
+      <a href="screening.html">Screening</a>
+      <a href="structure.html">Structure</a>
+      <a href="guide.html">Virtual cells</a>
+      <a href="scores.html">Reading scores</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="themebtn" id="theme" type="button">Light mode</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 style="font-size:68px">About &amp; terms</h1>
+  <p class="lede">HexaMol is a reading aid. It lays out the road from a candidate molecule to a tested medicine and says, at every step, what kind of evidence each number is. This page says what the site is, what it is not, and what happens to your data.</p>
+</section>
+
+<section aria-labelledby="a-what">
+  <h2 id="a-what">What this site is</h2>
+  <p>An explanatory, static website by one person, built as a sister project to <a href="https://jinggenius.github.io/moleculelab/" rel="noopener">MoleculeLab</a>. Each data point is labelled as one of four kinds: <span class="tag t-rec">Recorded data</span> <span class="tag t-calc">Calculated value</span> <span class="tag t-pred">Model prediction</span> <span class="tag t-exp">Experimental result</span>. See <a href="scores.html">Reading scores</a> for how to read each. Sources, licences and the date each was checked are on <a href="sources.html">Sources &amp; licences</a>.</p>
+</section>
+
+<section aria-labelledby="a-not">
+  <h2 id="a-not">What it is not</h2>
+  <div class="notice panel">
+    <p style="margin:0 0 8px"><b>Not medical advice.</b> Nothing here is a diagnosis, a treatment suggestion or a recommendation of any drug.</p>
+    <p style="margin:0 0 8px"><b>Not a prediction service.</b> Model outputs shown here are labelled as predictions. They are not evidence that a molecule works, and the site does not rank molecules as likely medicines.</p>
+    <p style="margin:0"><b>Not a substitute for the original source.</b> Data are shown as the source database gave them on the day they were fetched. They can be out of date, incomplete or wrong. Check the original record before relying on it.</p>
+  </div>
+</section>
+
+<section aria-labelledby="a-data">
+  <h2 id="a-data">What the site collects</h2>
+  <p>The site has no accounts, no analytics and no advertising, and it sets no cookies. It does not store what you type on the Screening or Structure pages on any server of ours.</p>
+  <div class="panel scroll"><table class="src">
+    <thead><tr><th>What</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td>Light or dark mode, your checklist ticks, and any saved library list</td><td>Only your own browser's local storage (keys <span class="mono">hexamol-theme</span>, <span class="mono">hexamol-checklist</span>, <span class="mono">hexamol-library</span>). Clearing site data removes them. We cannot see them.</td></tr>
+      <tr><td>Screening and Structure searches</td><td>Your browser sends the request straight to the public services ChEMBL and Open Targets (Screening) and AlphaFold DB and RCSB PDB (Structure). Those services see your IP address and the request, under their own policies. HexaMol keeps nothing.</td></tr>
+      <tr><td>Feedback form</td><td>Only when you press Send: the text you typed, and your email if you gave one, go through the form service Web3Forms to our contact mailbox. Please do not send health information or anything private.</td></tr>
+      <tr><td>Hosting</td><td>The site is served by GitHub Pages, which keeps its own server logs under GitHub's policies.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="a-terms">
+  <h2 id="a-terms">Terms of use</h2>
+  <ul>
+    <li><b>Our own content</b> (text, design, code and logo) is all rights reserved. The repository is public for viewing only; please do not copy or republish it without permission.</li>
+    <li><b>Third-party data and software</b> keep their own licences, listed with check dates on <a href="sources.html">Sources &amp; licences</a>. Where a licence needs attribution, that page gives it. If you reuse such data, follow the original licence, not ours.</li>
+    <li><b>No warranty.</b> The site is provided as it is, as a work in progress, without any promise that it is correct, complete or available. Use it at your own risk and not as the basis for any medical, clinical, regulatory or purchasing decision.</li>
+    <li><b>Links</b> to other sites are for your convenience. We do not control them and are not responsible for their content.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="a-fix">
+  <h2 id="a-fix">Corrections and contact</h2>
+  <p>If something is wrong, out of date or unclear, especially a source or a licence, please tell us through the <a href="feedback.html">feedback form</a> or write to <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a>. Reports of errors in sources are the most useful kind.</p>
+</section>
+
+<footer>
+  <div>
+    <p><a href="./">Home</a> &middot; <a href="map.html">The map</a> &middot; <a href="screening.html">Screening</a> &middot; <a href="structure.html">Structure</a> &middot; <a href="tools.html">Other tools</a> &middot; <a href="coverage.html">Coverage checker</a> &middot; <a href="guide.html">Virtual cell models</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="scores.html">Reading scores</a> &middot; <a href="sources.html">Sources &amp; licences</a> &middot; <a href="about.html">About &amp; terms</a> &middot; <a href="feedback.html">Feedback</a></p>
+    <p>Contact: <a href="mailto:moleculelab.contact@gmail.com">moleculelab.contact@gmail.com</a></p>
+  </div>
+  <div>
+    <p>A sister project to <a href="https://jinggenius.github.io/moleculelab/" rel="noopener">MoleculeLab</a>. The two do not share user data.</p>
+    <p>All rights reserved. This work in progress is public for viewing only.</p>
+  </div>
+</footer>
+</div>
+<script src="site.js?v=20261231h"></script>
+</body>
+</html>
